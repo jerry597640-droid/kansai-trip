@@ -185,7 +185,7 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- 1. Single-Item War Room KPI Dashboard (4 Cards - Purely Focused on Individual Spots & Stays) -->
+    <!-- 1. Single-Item War Room KPI Dashboard -->
     <section aria-label="單品戰情總覽儀表板" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <!-- KPI 1: Single-Item Proposal Count -->
       <div class="bg-washiCard rounded-2xl p-4 border border-washiBorder shadow-sm flex flex-col justify-between">
@@ -270,7 +270,6 @@
     <!-- 2. Workspace Navigation Tabs & Filter Bar -->
     <section class="bg-washiCard rounded-2xl p-4 border border-washiBorder shadow-sm space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-washiBorder pb-4">
-        <!-- 3 Focused Tabs -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <button onclick="switchTab('spots')" id="tab-spots" class="tab-active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2">
             <span>🎡</span> <span>各別景點與美食提案</span>
@@ -283,7 +282,6 @@
           </button>
         </div>
 
-        <!-- 4-tier Voting Score Legend -->
         <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2">
           <span class="inline-flex items-center gap-1.5 bg-amber-50 text-amber-950 border border-amber-200 px-3 py-1.5 rounded-xl text-[11px] font-bold">
             🔥 超推 +2 ｜ ❤️ 喜歡 +1 ｜ 🤔 還好 0 ｜ ❌ Pass -1
@@ -291,9 +289,8 @@
         </div>
       </div>
 
-      <!-- Filter & Sort Bar (Visible in Spots & Stays tabs) -->
+      <!-- Filter & Sort Bar -->
       <div id="filter-toolbar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <!-- City Filter -->
         <div>
           <label class="block text-[11px] font-bold text-mist mb-1">📍 城市篩選</label>
           <div class="grid grid-cols-4 gap-1 bg-washi p-1 rounded-xl border border-washiBorder">
@@ -304,33 +301,27 @@
           </div>
         </div>
 
-        <!-- Subtype Filter -->
         <div>
           <label id="filter-subtype-label" class="block text-[11px] font-bold text-mist mb-1">🏷️ 類型篩選</label>
           <select id="filter-subtype" onchange="setFilter('subtype', this.value)" class="w-full bg-washi border border-washiBorder rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-indigoJp">
-            <!-- Populated by JS -->
           </select>
         </div>
 
-        <!-- Status Filter -->
         <div>
           <label class="block text-[11px] font-bold text-mist mb-1">📌 單品決策狀態</label>
           <select id="filter-status" onchange="setFilter('status', this.value)" class="w-full bg-washi border border-washiBorder rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-indigoJp">
-            <!-- Populated by JS -->
           </select>
         </div>
 
-        <!-- Sort Order -->
         <div>
           <label class="block text-[11px] font-bold text-mist mb-1">🔃 排序方式</label>
           <select id="filter-sort" onchange="setFilter('sort', this.value)" class="w-full bg-washi border border-washiBorder rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-indigoJp">
-            <!-- Populated by JS -->
           </select>
         </div>
       </div>
     </section>
 
-    <!-- 3. Cards Grid Section (Tab A: Spots & Tab B: Stays) -->
+    <!-- 3. Cards Grid Section -->
     <section id="cards-section" class="space-y-4">
       <div class="flex items-center justify-between">
         <h2 id="section-heading" class="font-serif-jp text-lg font-bold text-indigoJp">
@@ -342,14 +333,11 @@
       </div>
 
       <div id="proposals-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Rendered by JS -->
       </div>
     </section>
 
-    <!-- 4. Single-Item Analytics & Comparison Matrix Section (Tab C - Zero Itinerary/Schedule) -->
+    <!-- 4. Single-Item Analytics & Comparison Matrix Section -->
     <section id="analytics-section" class="hidden space-y-6">
-
-      <!-- Module 1: Kansai Three-City Single-Item Proposals & Popularity Distribution (Pure CSS/SVG Bar Visualization) -->
       <div class="bg-washiCard rounded-2xl p-5 border border-washiBorder shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-washiBorder pb-3">
           <div>
@@ -362,11 +350,9 @@
         </div>
 
         <div id="city-distribution-bars" class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-1">
-          <!-- Populated by JS (Pure CSS/SVG Bars) -->
         </div>
       </div>
 
-      <!-- Module 2: Top 10 Individual Spots & Food Leaderboard -->
       <div class="bg-washiCard rounded-2xl p-5 border border-washiBorder shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -391,13 +377,11 @@
               </tr>
             </thead>
             <tbody id="spots-leaderboard-tbody" class="divide-y divide-washiBorder text-xs sm:text-sm">
-              <!-- Populated by JS -->
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- Module 3: Individual Hotels & Stays Multi-Dimensional PK Matrix -->
       <div class="bg-washiCard rounded-2xl p-5 border border-washiBorder shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -425,13 +409,11 @@
               </tr>
             </thead>
             <tbody id="hotel-pk-tbody" class="divide-y divide-washiBorder text-xs sm:text-sm">
-              <!-- Populated by JS -->
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- Module 4: One-Click LINE Single-Item Battle Report + JSON Backup -->
       <div class="bg-gradient-to-r from-indigoJp to-indigoLight text-white rounded-2xl p-5 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div class="space-y-1">
           <h3 class="font-serif-jp text-lg font-bold flex items-center gap-2">
@@ -459,7 +441,7 @@
   <!-- Footer -->
   <footer class="bg-washiCard border-t border-washiBorder py-4 mt-10">
     <div class="max-w-7xl mx-auto px-4 text-xs text-mist flex flex-col sm:flex-row items-center justify-between gap-2">
-      <span>🇯🇵 京阪神景點與飯店單品投票戰情室 · 雲端多人即時同步 · 專注挑選最棒的單一地點與住宿</span>
+      <span>🇯🇵 京阪神景點與飯店單品投票戰情室 · Google 雲端多人即時同步 · 專注挑選最棒的單一地點與住宿</span>
       <div class="flex items-center gap-4">
         <button onclick="openConfirmActionModal('clear')" class="text-mist hover:text-terracotta underline transition">清空範本重新開始</button>
         <button onclick="openConfirmActionModal('seed')" class="text-mist hover:text-indigoJp underline transition">重新載入精選範本</button>
@@ -482,7 +464,6 @@
       <form id="proposal-form" onsubmit="saveProposal(event)" class="space-y-4">
         <input type="hidden" id="form-id" />
 
-        <!-- Top Switch: Single Spot/Food vs Single Hotel/Stay -->
         <div class="grid grid-cols-2 gap-2 bg-washi p-1.5 rounded-xl border border-washiBorder">
           <label class="cursor-pointer">
             <input type="radio" name="form-category" value="spot" checked onchange="toggleFormMode()" class="peer hidden">
@@ -498,12 +479,10 @@
           </label>
         </div>
 
-        <!-- Proposer Selector (Auto-filled with current operator, or pick/add new) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-ink mb-1">提案人（自動帶入目前操作者）</label>
             <select id="form-author-select" onchange="handleFormAuthorChange()" class="w-full bg-white border border-washiBorder rounded-xl px-3 py-2 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigoJp">
-              <!-- Populated by JS -->
             </select>
             <input id="form-new-author" type="text" placeholder="請輸入新成員稱呼（如：阿公）" class="hidden mt-1.5 w-full bg-white border border-washiBorder rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigoJp">
           </div>
@@ -518,7 +497,6 @@
           </div>
         </div>
 
-        <!-- Name (Required) + AI Auto-Fill + Google Maps Search Helper -->
         <div>
           <div class="flex items-center justify-between mb-1">
             <label class="block text-xs font-bold text-ink">單品名稱 / 地點 <span class="text-terracotta">*</span></label>
@@ -536,36 +514,30 @@
             </button>
           </div>
 
-          <!-- AI Status / Editable Banner -->
           <div id="ai-status-banner" class="hidden mt-2 bg-amber-50 border border-amber-300 text-amber-950 px-3 py-2 rounded-xl text-xs flex items-center justify-between gap-2">
             <span id="ai-status-msg" class="font-bold">✨ 已由 AI 自動產生資訊，您可自由修改任何欄位！</span>
             <button type="button" onclick="document.getElementById('ai-status-banner').classList.add('hidden')" class="text-amber-700 hover:text-amber-950 font-bold">✕</button>
           </div>
         </div>
 
-        <!-- Subtype + Spot Duration OR Stay Capacity -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-ink mb-1">類別標籤</label>
             <select id="form-subtype" class="w-full bg-white border border-washiBorder rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigoJp">
-              <!-- Populated by JS -->
             </select>
           </div>
 
-          <!-- Spot-only: Estimated Duration -->
           <div id="spot-duration-box">
             <label class="block text-xs font-bold text-ink mb-1">預估停留時間 (選填)</label>
             <input id="form-duration" type="text" placeholder="例如：2~3 小時 / 半天 / 1.5 小時" value="2~3 小時" class="w-full bg-white border border-washiBorder rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigoJp">
           </div>
 
-          <!-- Stay-only: Capacity -->
           <div id="stay-capacity-box" class="hidden">
             <label class="block text-xs font-bold text-ink mb-1">最多可住人數 (選填)</label>
             <input id="form-capacity" type="text" placeholder="例如：可住 6~8 人" value="可住 6 人" class="w-full bg-white border border-washiBorder rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigoJp">
           </div>
         </div>
 
-        <!-- Stay-only Extra Specs: Rooms & Transit -->
         <div id="stay-extra-box" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 bg-blue-50/60 p-3 rounded-xl border border-blue-200/80">
           <div>
             <label class="block text-xs font-bold text-indigoJp mb-1">房型與衛浴配置 (選填)</label>
@@ -577,20 +549,17 @@
           </div>
         </div>
 
-        <!-- Spot-only Location Note -->
         <div id="spot-location-box">
           <label class="block text-xs font-bold text-ink mb-1">地點備註 / 交通位置 (選填)</label>
           <input id="form-spot-location" type="text" placeholder="例如：近難波站 / 清水寺周邊 / JR環球城站直達" class="w-full bg-white border border-washiBorder rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigoJp">
         </div>
 
-        <!-- Price JPY (Optional, single-item price) + Auto TWD Conversion -->
         <div class="bg-washi p-3 rounded-xl border border-washiBorder space-y-2">
           <div class="flex items-center justify-between">
             <label id="form-price-label" class="text-xs font-bold text-ink">預估單次人均花費 (JPY 選填，免費可填 0)</label>
             <span id="form-twd-preview" class="text-xs font-black text-terracotta">≈ NT$ 0</span>
           </div>
 
-          <!-- Stay Price Mode Toggle (Per-person/night vs Room total/night) -->
           <div id="stay-price-mode-row" class="hidden flex flex-wrap items-center gap-3 text-xs text-mist pb-1">
             <label class="inline-flex items-center gap-1 cursor-pointer">
               <input type="radio" name="stay-price-mode" value="per_person" checked onchange="updateFormTwdPreview()">
@@ -618,7 +587,6 @@
           </div>
         </div>
 
-        <!-- Recommendation Reason & Notes (Optional) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-matcha mb-1">👍 推薦理由 / 想去原因 (可自由編輯)</label>
@@ -630,7 +598,6 @@
           </div>
         </div>
 
-        <!-- Google Maps Link + Live Embedded Mini Map Preview -->
         <div class="bg-washi p-3 rounded-xl border border-washiBorder space-y-2">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
             <label class="text-xs font-bold text-indigoJp">📍 Google Maps 連結與即時地圖位置預覽</label>
@@ -645,13 +612,11 @@
           </div>
           <input id="form-url" type="url" placeholder="https://www.google.com/maps/search/?api=1&query=..." class="w-full bg-white border border-washiBorder rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigoJp">
 
-          <!-- Live Embedded Map Preview Box -->
           <div id="map-preview-wrapper" class="hidden rounded-xl overflow-hidden border border-washiBorder bg-slate-100 relative">
             <iframe id="form-map-iframe" class="w-full h-40 border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src=""></iframe>
           </div>
         </div>
 
-        <!-- Cover Image URL + Instant Cover Preview + Cycle Cover Button -->
         <div class="bg-washi p-3 rounded-xl border border-washiBorder space-y-2">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
             <label class="text-xs font-bold text-ink">🖼️ 封面照片網址與即時預覽 (可貼上自訂網址或一鍵換圖)</label>
@@ -661,7 +626,6 @@
           </div>
           <input id="form-image" type="url" oninput="updateCoverPreviewFromInput()" placeholder="https://... (AI 自動配圖或留空顯示和風主題卡面)" class="w-full bg-white border border-washiBorder rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigoJp">
 
-          <!-- Cover Photo Instant Preview -->
           <div id="cover-preview-container" class="hidden relative h-32 w-full rounded-xl overflow-hidden border border-washiBorder bg-slate-200">
             <img id="form-cover-preview-img" src="" alt="封面照片預覽" onerror="window.handleCoverPreviewError && window.handleCoverPreviewError()" class="w-full h-full object-cover">
             <button type="button" onclick="clearCoverPhotoUrl()" class="absolute top-2 right-2 bg-black/65 hover:bg-black/85 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg backdrop-blur-xs transition">
@@ -670,7 +634,6 @@
           </div>
         </div>
 
-        <!-- Submit -->
         <div class="flex items-center justify-end gap-2 pt-3 border-t border-washiBorder">
           <button type="button" onclick="closeModal('proposal-modal')" class="px-4 py-2 rounded-xl text-xs font-bold text-mist hover:bg-slate-100">取消</button>
           <button type="submit" class="bg-indigoJp hover:bg-indigoLight text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow flex items-center gap-1.5">
@@ -699,7 +662,6 @@
       </div>
 
       <div id="member-list-container" class="space-y-2 max-h-60 overflow-y-auto">
-        <!-- Populated by JS -->
       </div>
     </div>
   </div>
@@ -810,8 +772,8 @@
       </div>
 
       <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-950 space-y-1">
-        <div class="font-bold">💡 發布到 GitHub 給全家人使用的小撇步：</div>
-        <p>下載 HTML 檔案並改名為 <code>index.html</code> 後，用記事本搜尋 <code>GOOGLE_APPS_SCRIPT_URL</code>，把這串網址貼進單引號 <code>''</code> 裡面再上傳到 GitHub，全家人點開網址就會自動連線，不用每個人手動貼一次！</p>
+        <div class="font-bold">✅ 目前已為您內嵌專屬 Google 雲端試算表連線網址！</div>
+        <p>所有在網頁上的投票、新增景點與留言，都會自動永久儲存在您的 Google 雲端試算表中，全家人打開網址都能看到最新結果。</p>
       </div>
 
       <div class="flex items-center justify-between pt-2 border-t border-washiBorder">
@@ -836,7 +798,6 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // --- 1. Google Apps Script (Google Drive) & Firebase Config ---
-    // ★ 已為您直接內嵌您的 Google Apps Script 專屬雲端硬碟資料庫網址！
     const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzFywuPw6WzHQMbIcnJAW1B6h5UgulYU0oFjfSmEGKuk8JrctuNu7EEtgG1FDuOZSJRYw/exec';
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'kansai-spot-hotel-warroom';
@@ -860,9 +821,33 @@
     let cloudProvider = 'none'; // 'gas' | 'firebase' | 'none'
     let gasPollTimer = null;
     let activeGasUrl = (GOOGLE_APPS_SCRIPT_URL || localStorage.getItem('kansai_gas_url') || '').trim();
+
+    // --- 2. Constants & Initial Data ---
+    const DEFAULT_MEMBERS = [
+      { id: 'm1', name: '爸爸', avatar: '👨🏻' },
+      { id: 'm2', name: '媽媽', avatar: '👩🏻' },
+      { id: 'm3', name: '哥哥', avatar: '👦🏻' },
+      { id: 'm4', name: '妹妹', avatar: '👧🏻' },
+      { id: 'm5', name: '奶奶', avatar: '👵🏻' }
+    ];
+
+    const SUBTYPES_MAP = {
+      spot: ['經典必訪', '親子放電', '美食必吃', '購物逛街', '溫泉放鬆', '自然風景'],
+      stay: ['飯店', '包棟民宿', '公寓式酒店', '溫泉旅館']
     };
 
-    // High-reliability curated Kansai & Japan photography library (Used by AI keyword matcher & "換一張" button)
+    const THEME_COVERS = {
+      '大阪': 'from-indigo-900 via-blue-800 to-cyan-700',
+      '京都': 'from-rose-900 via-red-800 to-amber-700',
+      '神戶': 'from-emerald-900 via-teal-800 to-sky-700'
+    };
+
+    const CITY_BADGE_STYLES = {
+      '大阪': 'bg-blue-50 text-blue-800 border-blue-200',
+      '京都': 'bg-rose-50 text-rose-800 border-rose-200',
+      '神戶': 'bg-emerald-50 text-emerald-800 border-emerald-200'
+    };
+
     const CURATED_PHOTO_LIBRARY = {
       '大阪_spot': [
         'https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=900&q=80',
@@ -902,12 +887,340 @@
     };
 
     let curatedCoverCursor = 0;
-    // 6 Individual Spots/Food + 4 Individual Hotels/Stays (Purely single-item attributes, no itinerary days)
+
+    // 28 Individual Spots/Food (16 User Planned + 12 Curated References) + 6 Individual Hotels/Stays
     const INITIAL_PROPOSALS = [
+      // === USER TENTATIVE PLAN: OSAKA (9) ===
       {
-        id: 'spot_usj',
+        id: 'plan_osaka_1',
         category: 'spot',
-        name: '日本環球影城 USJ（超級任天堂世界 & 哈利波特）',
+        name: '心齋橋筋商店街 & 道頓堀美食商圈（固力果跑跑人）',
+        region: '大阪',
+        subtype: '購物逛街',
+        duration: '3~4 小時',
+        locationNote: '南海難波站 / Metro 御堂筋線心齋橋站',
+        priceJpy: 3500,
+        transitScore: 5,
+        pros: '有頂棚商店街不怕日曬雨淋，章魚燒、大阪燒、拉麵與藥妝一次比價採買。',
+        cons: '晚上人潮較多，藥妝建議集中同一家店湊滿額 5%~7% 折扣。',
+        authorId: 'm1',
+        status: 'selected',
+        createdAt: 1710000300,
+        votes: { m1: 'super', m2: 'super', m3: 'super', m4: 'super', m5: 'like' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA+%E5%BF%83%E9%BD%8B%E6%A9%8B+%E9%81%93%E9%A0%93%E5%A0%80',
+        imageUrl: 'https://images.unsplash.com/photo-1589452271712-64b8a66c7b71?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'plan_osaka_2',
+        category: 'spot',
+        name: '大阪城天守閣 & 大阪水上巴士 Aqua-Liner',
+        region: '大阪',
+        subtype: '經典必訪',
+        duration: '2.5~3 小時',
+        locationNote: 'Metro 谷町四丁目站 9 號出口步行 10 分鐘',
+        priceJpy: 0,
+        transitScore: 4,
+        pros: '大阪最具代表性歷史名城，登天守閣俯瞰市景後直接搭水上巴士賞河岸風光（可用大阪周遊卡）。',
+        cons: '園區腹地廣大需步行約 10 分鐘，水上巴士整點發船需先兌換船票。',
+        authorId: 'm1',
+        status: 'selected',
+        createdAt: 1710000290,
+        votes: { m1: 'super', m2: 'like', m3: 'like', m4: 'like', m5: 'super' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%9F%8E%E5%A4%A9%E5%AE%88%E9%96%A3',
+        imageUrl: 'https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'plan_osaka_3',
+        category: 'spot',
+        name: '梅田空中庭園展望台 & HEP FIVE 摩天輪',
+        region: '大阪',
+        subtype: '經典必訪',
+        duration: '2.5 小時',
+        locationNote: 'Metro 梅田站 / 地下瀧見小路懷舊美食街',
+        priceJpy: 1200,
+        transitScore: 4,
+        pros: '360 度高空戶外展望台超震撼，樓下瀧見小路昭和復古街氣氛佳（周遊卡 15:00 前免費入場）。',
+        cons: '15:00 後持周遊卡改為購票 9 折，建議下午 14:30 前入場最划算。',
+        authorId: 'm1',
+        status: 'selected',
+        createdAt: 1710000280,
+        votes: { m1: 'super', m2: 'super', m3: 'super', m4: 'like', m5: 'like' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E6%A2%85%E7%94%B0%E7%A9%BA%E4%B8%AD%E5%BA%AD%E5%9C%92%E5%B1%95%E6%9C%9B%E5%8F%B0',
+        imageUrl: 'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'plan_osaka_4',
+        category: 'spot',
+        name: '新世界通天閣 & Tower Slider 大型溜滑梯・串炸',
+        region: '大阪',
+        subtype: '親子放電',
+        duration: '2 小時',
+        locationNote: 'Metro 堺筋線惠美須町站 3 號出口步行 3 分鐘',
+        priceJpy: 1500,
+        transitScore: 5,
+        pros: '免費體驗 60 公尺刺激大型溜滑梯（周遊卡適用），下樓直接大啖道地新世界元祖串炸。',
+        cons: '溜滑梯需穿著運動鞋且不可攜帶隨身物品。',
+        authorId: 'm3',
+        status: 'selected',
+        createdAt: 1710000270,
+        votes: { m1: 'like', m2: 'like', m3: 'super', m4: 'super', m5: 'meh' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA+%E9%80%9A%E5%A4%A9%E9%96%A3',
+        imageUrl: 'https://images.unsplash.com/photo-1589452271712-64b8a66c7b71?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'plan_osaka_5',
+        category: 'spot',
+        name: '道頓堀水上觀光船（夜間霓虹遊船）',
+        region: '大阪',
+        subtype: '自然風景',
+        duration: '30 分鐘',
+        locationNote: '太左衛門橋船著場（近難波站）',
+        priceJpy: 0,
+        transitScore: 5,
+        pros: '從河面仰望固力果跑跑人與兩岸霓虹燈海，全程免走路輕鬆賞夜景（周遊卡免費兌換）。',
+        cons: '夜間熱門班次容易額滿，建議下午先去船著場劃位兌換。',
+        authorId: 'm2',
+        status: 'selected',
+        createdAt: 1710000260,
+        votes: { m1: 'like', m2: 'super', m3: 'like', m4: 'super', m5: 'super' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E9%81%93%E9%A0%93%E5%A0%80%E6%B0%B4%E4%B8%8A%E8%A7%80%E5%85%89%E8%88%B9',
+        imageUrl: 'https://images.unsplash.com/photo-1589452271712-64b8a66c7b71?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'plan_osaka_6',
+        category: 'spot',
+        name: '大阪海遊館 & 天保山大摩天輪',
+        region: '大阪',
+        subtype: '親子放電',
+        duration: '3.5~4 小時',
+        locationNote: 'Metro 中央線大阪港站 1 號出口步行 5 分鐘',
+        priceJpy: 2700,
+        transitScore: 5,
+        pros: '世界級超巨大水槽看鯨鯊悠游，室內冷氣舒適老少咸宜，旁邊天保山摩天輪俯瞰大阪港。',
+        cons: '建議提前 30 天線上預約 10:30 開門場次避免現場排隊久候。',
+        authorId: 'm4',
+        status: 'selected',
+        createdAt: 1710000250,
+        votes: { m1: 'super', m2: 'super', m3: 'super', m4: 'super', m5: 'super' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E6%B5%B7%E9%81%8A%E9%A4%A8',
+        imageUrl: 'https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'plan_osaka_7',
+        category: 'spot',
+        name: '梅田百貨商圈 & 旗艦級 UNIQLO / GU 採買',
+        region: '大阪',
+        subtype: '購物逛街',
+        duration: '3~4 小時',
+        locationNote: 'Metro 梅田站 / 阪急百貨總店',
+        priceJpy: 5000,
+        transitScore: 5,
+        pros: '護照可換阪急百貨 95 折購物卡，逢日本週五～週日「週末限定價」搭配 UNIQLO/GU 免稅超划算。',
+        cons: '梅田地下街路線複雜，建議先鎖定阪急百貨與 LINKS UMEDA 兩大目標。',
+        authorId: 'm2',
+        status: 'selected',
+        createdAt: 1710000240,
+        votes: { m1: 'like', m2: 'super', m3: 'like', m4: 'super', m5: 'like' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E9%98%AA%E6%80%A5%E7%99%BE%E8%B2%A8+%E6%A2%85%E7%94%B0%E7%B8%BD%E5%BA%97',
+        imageUrl: 'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'plan_osaka_8',
+        category: 'spot',
+        name: '三井 OUTLET PARK 大阪門真 & LaLaport 雙商場',
+        region: '大阪',
+        subtype: '購物逛街',
+        duration: '半天~全天 (約 5~6 小時)',
+        locationNote: '京阪電車門真市站步行 8 分鐘或搭接駁巴士',
+        priceJpy: 6000,
+        transitScore: 4,
+        pros: 'Outlet 與 LaLaport 同一棟建築逛整天，1 樓服務台憑護照領外國人折價券，還有超好買 LIFE 大型超市。',
+        cons: '假日人潮較多，建議 10:00 開門先領優惠券手冊。',
+        authorId: 'm2',
+        status: 'selected',
+        createdAt: 1710000230,
+        votes: { m1: 'like', m2: 'super', m3: 'super', m4: 'super', m5: 'like' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E4%BA%95+OUTLET+PARK+%E5%A4%A7%E9%98%AA%E9%96%80%E7%9C%9F',
+        imageUrl: 'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'plan_osaka_9',
+        category: 'spot',
+        name: '黑門市場早午餐 & 難波高島屋・PARKS 最後補貨',
+        region: '大阪',
+        subtype: '美食必吃',
+        duration: '3 小時',
+        locationNote: '南海難波站步行 5~10 分鐘',
+        priceJpy: 3500,
+        transitScore: 5,
+        pros: '現剖海膽、黑鮪魚生魚片、和牛串與現榨果汁超澎湃，離南海電鐵站極近方便去機場。',
+        cons: '市場觀光客多部分攤位單價較高，建議先看清楚標價再點餐。',
+        authorId: 'm1',
+        status: 'selected',
+        createdAt: 1710000220,
+        votes: { m1: 'super', m2: 'like', m3: 'super', m4: 'like', m5: 'super' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA+%E9%BB%91%E9%96%80%E5%B8%82%E5%A0%B4',
+        imageUrl: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=80'
+      },
+
+      // === USER TENTATIVE PLAN: KYOTO (3) ===
+      {
+        id: 'plan_kyoto_1',
+        category: 'spot',
+        name: '伏見稻荷大社千本鳥居',
+        region: '京都',
+        subtype: '經典必訪',
+        duration: '1.5~2 小時',
+        locationNote: '京阪伏見稻荷站 / JR 稻荷站出站即達',
+        priceJpy: 0,
+        transitScore: 5,
+        pros: '綿延不絕的朱紅色千本鳥居極具震撼力，免費參觀且車站出口即達交通超順。',
+        cons: '建議早上 08:30 前抵達避開旅行團人潮，走到半山腰熊鷹社即可折返免爬全程。',
+        authorId: 'm1',
+        status: 'selected',
+        createdAt: 1710000210,
+        votes: { m1: 'super', m2: 'super', m3: 'super', m4: 'super', m5: 'like' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E4%BC%8F%E8%A6%8B%E7%A8%BB%E8%8D%B7%E5%A4%A7%E7%A4%BE',
+        imageUrl: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'plan_kyoto_2',
+        category: 'spot',
+        name: '嵐山竹林之道・野宮神社・天龍寺 & 渡月橋慢遊',
+        region: '京都',
+        subtype: '自然風景',
+        duration: '半天 (約 4~5 小時)',
+        locationNote: 'JR 嵯峨嵐山站 / 阪急嵐山站',
+        priceJpy: 2800,
+        transitScore: 4,
+        pros: '6 月初夏竹林與天龍寺曹源池庭園一片翠綠清涼，渡月橋河畔散步吃湯豆腐與抹茶甜點超愜意。',
+        cons: '嵐山區域步行距離較長，長輩走累可隨時在河畔咖啡廳休息。',
+        authorId: 'm2',
+        status: 'selected',
+        createdAt: 1710000200,
+        votes: { m1: 'super', m2: 'super', m3: 'like', m4: 'super', m5: 'super' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD+%E5%B5%90%E5%B1%B1+%E6%B8%A1%E6%9C%88%E6%A9%8B+%E7%AB%B9%E6%9E%97%E4%B9%8B%E9%81%93',
+        imageUrl: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'plan_kyoto_3',
+        category: 'spot',
+        name: '京都河原町商圈晚餐 & 阪急特急直達回大阪',
+        region: '京都',
+        subtype: '美食必吃',
+        duration: '2 小時',
+        locationNote: '阪急京都河原町站（一車直達大阪梅田）',
+        priceJpy: 3000,
+        transitScore: 5,
+        pros: '京都最熱鬧美食與百貨中心，餐後直接搭阪急京都線特急 43 分鐘回大阪梅田免轉車。',
+        cons: '晚餐尖峰時段名店需排隊，建議先選 2~3 間備案餐廳。',
+        authorId: 'm1',
+        status: 'selected',
+        createdAt: 1710000190,
+        votes: { m1: 'like', m2: 'super', m3: 'like', m4: 'like', m5: 'like' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B2%B3%E5%8E%9F%E7%94%BA',
+        imageUrl: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=900&q=80'
+      },
+
+      // === USER TENTATIVE PLAN: KOBE (4) ===
+      {
+        id: 'plan_kobe_1',
+        category: 'spot',
+        name: '神戶北野異人館街（風見雞館・萌黃之館）',
+        region: '神戶',
+        subtype: '經典必訪',
+        duration: '2.5 小時',
+        locationNote: '阪神神戶三宮站步行約 15 分鐘上坡',
+        priceJpy: 1200,
+        transitScore: 3,
+        pros: '充滿明治時代歐風洋館建築群，必拍風見雞館與最美星巴克，異國情調濃厚。',
+        cons: '前往異人館為上坡路段，若有長輩同行建議從三宮站直接搭計程車上去（車資約 ¥800）。',
+        authorId: 'm2',
+        status: 'selected',
+        createdAt: 1710000180,
+        votes: { m1: 'like', m2: 'super', m3: 'like', m4: 'super', m5: 'like' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E6%88%B6%E5%8C%97%E9%87%8E%E7%95%B0%E4%BA%BA%E9%A4%A8%E8%A1%97',
+        imageUrl: 'https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'plan_kobe_2',
+        category: 'spot',
+        name: '神戶三宮神戶牛鐵板燒午間套餐',
+        region: '神戶',
+        subtype: '美食必吃',
+        duration: '1.5 小時',
+        locationNote: '神戶三宮站周邊（阪神快速急行直達難波）',
+        priceJpy: 5500,
+        transitScore: 5,
+        pros: '午間時段品嚐正宗 A5 神戶牛鐵板燒價格只要晚餐一半，主廚現場料理超享受。',
+        cons: '週六假日名店一位難求，務必提前 2~4 週線上訂位。',
+        authorId: 'm1',
+        status: 'selected',
+        createdAt: 1710000170,
+        votes: { m1: 'super', m2: 'super', m3: 'super', m4: 'super', m5: 'super' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E6%88%B6%E4%B8%89%E5%AE%AE+%E7%A5%9E%E6%88%B6%E7%89%9B%E9%90%B5%E6%9D%BF%E7%87%92',
+        imageUrl: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'plan_kobe_3',
+        category: 'spot',
+        name: '神戶元町商店街 & 南京町中華街・生田神社',
+        region: '神戶',
+        subtype: '購物逛街',
+        duration: '2 小時',
+        locationNote: 'JR / 阪神元町站步行 3 分鐘',
+        priceJpy: 2000,
+        transitScore: 5,
+        pros: '從三宮一路平緩漫步到元町，有頂棚商店街好逛又好買神戶法蘭酥、神戶布丁伴手禮。',
+        cons: '商店多營業至 20:00，建議下午時段逛完再前往港邊。',
+        authorId: 'm5',
+        status: 'selected',
+        createdAt: 1710000160,
+        votes: { m1: 'like', m2: 'like', m3: 'meh', m4: 'like', m5: 'super' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E6%88%B6+%E5%85%83%E7%94%BA%E5%95%86%E5%BA%97%E8%A1%97+%E5%8D%97%E4%BA%AC%E7%94%BA',
+        imageUrl: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'plan_kobe_4',
+        category: 'spot',
+        name: '神戶臨海樂園 umie & 神戶港塔摩天輪夜景',
+        region: '神戶',
+        subtype: '自然風景',
+        duration: '2.5~3 小時',
+        locationNote: '神戶港灣區（umie 商場餐廳營業至 22:00）',
+        priceJpy: 2500,
+        transitScore: 4,
+        pros: '欣賞重新整修開放的紅色神戶港塔與 Mosaic 摩天輪海港夜景，吹海風散步超浪漫。',
+        cons: '海風較涼建議帶件薄外套，回大阪需步行約 15 分鐘或搭車至三宮轉阪神直達車。',
+        authorId: 'm4',
+        status: 'selected',
+        createdAt: 1710000150,
+        votes: { m1: 'super', m2: 'super', m3: 'like', m4: 'super', m5: 'super' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E6%88%B6%E8%87%A8%E6%B5%B7%E6%A8%82%E5%9C%92+umie+%E7%A5%9E%E6%88%B6%E6%B8%AF%E5%A1%94',
+        imageUrl: 'https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=900&q=80'
+      },
+
+      // === EXTRA CURATED REFERENCE SPOTS FOR FAMILY VOTING (12) ===
+      {
+        id: 'ref_osaka_usj',
+        category: 'spot',
+        name: '【參考推薦】日本環球影城 USJ（超級任天堂世界 & 哈利波特）',
         region: '大阪',
         subtype: '親子放電',
         duration: '全天 (約 7~9 小時)',
@@ -915,118 +1228,237 @@
         priceJpy: 12800,
         transitScore: 5,
         pros: '瑪利歐賽車與小小兵園區全家人都超期待，交通極度方便不用轉公車。',
-        cons: '門票加快速通關單次花費較高，需提早線上購票。',
+        cons: '門票加快速通關單次花費較高，且 6 月戶外排隊較熱。',
         authorId: 'm3',
-        status: 'selected',
-        createdAt: 1710000100,
-        votes: { m1: 'super', m2: 'like', m3: 'super', m4: 'super', m5: 'super' },
-        comments: [
-          { memberId: 'm1', text: '這款單品全票通過！爸爸來研究快速通關。', ts: 1710000105 }
-        ],
-        url: 'https://www.usj.co.jp/web/zh/tw',
+        status: 'voting',
+        createdAt: 1710000140,
+        votes: { m3: 'super', m4: 'super' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E6%9C%AC%E7%92%B0%E7%90%83%E5%BD%B1%E5%9F%8E+USJ',
         imageUrl: 'https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=900&q=80'
       },
       {
-        id: 'spot_kizu',
+        id: 'ref_osaka_katsuoji',
         category: 'spot',
-        name: '大阪木津卸賣市場（現剖海膽・海鮮丼早餐）',
+        name: '【參考推薦】勝尾寺（滿山勝利達摩祈福 & 初夏繡球花）',
+        region: '大阪',
+        subtype: '自然風景',
+        duration: '2.5~3 小時',
+        locationNote: '地鐵箕面萱野站轉乘公車約 20 分鐘',
+        priceJpy: 1200,
+        transitScore: 3,
+        pros: '6 月正值初夏繡球花季，遍布階梯與石牆的迷你達摩超好拍，祈求考試與事業順利。',
+        cons: '位於大阪北部山區，交通時間較長且公車班次需抓準時間。',
+        authorId: 'm2',
+        status: 'voting',
+        createdAt: 1710000135,
+        votes: { m2: 'super', m4: 'like' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA+%E5%8B%9D%E5%B0%BE%E5%AF%BA',
+        imageUrl: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'ref_osaka_teamlab',
+        category: 'spot',
+        name: '【參考推薦】大阪長居植物園 teamLab Botanical Garden',
+        region: '大阪',
+        subtype: '自然風景',
+        duration: '1.5~2 小時',
+        locationNote: 'Metro 御堂筋線長居站步行 10 分鐘（一車直達難波）',
+        priceJpy: 1800,
+        transitScore: 5,
+        pros: '傍晚太陽下山後才開園的戶外光影互動藝術，6 月夜晚微風涼爽不曬太陽。',
+        cons: '僅限夜間開放，若遇大雨可能休園，建議提前線上購票。',
+        authorId: 'm4',
+        status: 'voting',
+        createdAt: 1710000130,
+        votes: { m4: 'super', m3: 'like' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=teamLab+Botanical+Garden+Osaka',
+        imageUrl: 'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'ref_osaka_kizu',
+        category: 'spot',
+        name: '【參考推薦】大阪木津卸賣市場（現剖海膽・海鮮丼早餐）',
         region: '大阪',
         subtype: '美食必吃',
         duration: '1.5~2 小時',
-        locationNote: '地鐵大國町站步行 3 分鐘',
-        priceJpy: 3000,
+        locationNote: '地鐵大國町站步行 3 分鐘（難波下一站）',
+        priceJpy: 2800,
         transitScore: 5,
-        pros: '比黑門市場更道地平價，海鮮丼與日本水蜜桃、哈密瓜超新鮮。',
-        cons: '早上營業為主，太晚去人氣海鮮丼會賣完。',
+        pros: '比黑門市場更道地平價，在地人採買水果海鮮首選，旁邊還有超級玉出與業務超市。',
+        cons: '清晨營業至中午，太晚去人氣海鮮丼會售完，且週三與週日休市。',
         authorId: 'm1',
         status: 'voting',
-        createdAt: 1710000090,
-        votes: { m1: 'super', m2: 'super', m3: 'like', m4: 'meh', m5: 'like' },
+        createdAt: 1710000125,
+        votes: { m1: 'super', m5: 'like' },
         comments: [],
-        url: '',
+        url: 'https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E6%9C%A8%E6%B4%A5%E5%8D%B8%E8%B3%A3%E5%B8%82%E5%A0%B4',
         imageUrl: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=80'
       },
       {
-        id: 'spot_dotonbori',
+        id: 'ref_kyoto_railway',
         category: 'spot',
-        name: '道頓堀固力果跑跑人 & 心齋橋筋商店街',
-        region: '大阪',
-        subtype: '購物逛街',
-        duration: '3~4 小時',
-        locationNote: '近難波站 / 心齋橋站',
-        priceJpy: 4500,
+        name: '【參考推薦】京都鐵道博物館 & 梅小路公園',
+        region: '京都',
+        subtype: '親子放電',
+        duration: '3 小時',
+        locationNote: 'JR 梅小路京都西站出站即達（距京都站僅 1 站）',
+        priceJpy: 1500,
         transitScore: 5,
-        pros: '藥妝、服飾、章魚燒、大阪燒一次滿足，晚上霓虹燈拍照很有氣氛。',
-        cons: '人潮非常多，購物預算容易失控。',
-        authorId: 'm4',
+        pros: '室內冷氣吹整天、可搭乘真實蒸汽火車與體驗駕駛模擬，6 月初夏雨天或炎熱午後最佳備案。',
+        cons: '週三休館，若遇到週三規劃需避開。',
+        authorId: 'm3',
         status: 'voting',
-        createdAt: 1710000080,
-        votes: { m1: 'like', m2: 'super', m3: 'super', m4: 'super', m5: 'pass' },
+        createdAt: 1710000120,
+        votes: { m3: 'super', m1: 'like' },
         comments: [],
-        url: '',
-        imageUrl: 'https://images.unsplash.com/photo-1589452271712-64b8a66c7b71?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        id: 'spot_kiyomizu',
-        category: 'spot',
-        name: '京都清水寺 & 二年坂・三年坂散步（和服體驗）',
-        region: '京都',
-        subtype: '經典必訪',
-        duration: '半天 (約 3~4 小時)',
-        locationNote: '清水寺周邊（建議搭計程車直達清水道）',
-        priceJpy: 4800,
-        transitScore: 3,
-        pros: '京都最具代表性世界遺產，沿途抹茶名店與吉卜力商店超好逛。',
-        cons: '坡道與階梯較多，長輩或小孩走久會累。',
-        authorId: 'm2',
-        status: 'selected',
-        createdAt: 1710000070,
-        votes: { m1: 'like', m2: 'super', m3: 'super', m4: 'super', m5: 'meh' },
-        comments: [],
-        url: '',
-        imageUrl: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        id: 'spot_arashiyama',
-        category: 'spot',
-        name: '嵐山嵯峨野復古小火車 & 竹林小徑・渡月橋',
-        region: '京都',
-        subtype: '溫泉放鬆',
-        duration: '半天 (約 3~4 小時)',
-        locationNote: 'JR 馬堀站步行至龜岡站搭小火車',
-        priceJpy: 3200,
-        transitScore: 4,
-        pros: '搭復古列車看保津川峽谷完全不費腳力，老少咸宜的經典單品。',
-        cons: '小火車車票需提前一個月搶票。',
-        authorId: 'm2',
-        status: 'voting',
-        createdAt: 1710000060,
-        votes: { m1: 'super', m2: 'super', m3: 'like', m4: 'like', m5: 'like' },
-        comments: [],
-        url: '',
+        url: 'https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E9%90%B5%E9%81%93%E5%8D%9A%E7%89%A9%E9%A4%A8',
         imageUrl: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=900&q=80'
       },
       {
-        id: 'spot_kobe_beef',
+        id: 'ref_kyoto_uji',
         category: 'spot',
-        name: '神戶牛鐵板燒午間套餐 & 神戶港美利堅公園',
-        region: '神戶',
+        name: '【參考推薦】宇治平等院 & 宇治川抹茶甜點老街巡禮',
+        region: '京都',
         subtype: '美食必吃',
         duration: '2.5~3 小時',
-        locationNote: '神戶三宮站 / 神戶港灣區',
-        priceJpy: 6000,
+        locationNote: 'JR 奈良線宇治站步行 8 分鐘（距伏見稻荷僅 15 分鐘車程）',
+        priceJpy: 2200,
+        transitScore: 4,
+        pros: '日幣 10 元硬幣上的世界遺產鳳凰堂，順路品嚐中村藤吉、伊藤久右衛門正宗抹茶聖代。',
+        cons: '中村藤吉本店排隊時間較長，建議一到先抽號碼牌再去逛平等院。',
+        authorId: 'm2',
+        status: 'voting',
+        createdAt: 1710000115,
+        votes: { m2: 'super', m4: 'super' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E5%AE%87%E6%B2%BB%E5%B9%B3%E7%AD%89%E9%99%A2',
+        imageUrl: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'ref_kyoto_nishiki',
+        category: 'spot',
+        name: '【參考推薦】京都錦市場 & 寺町京極・新京極商店街',
+        region: '京都',
+        subtype: '購物逛街',
+        duration: '2~2.5 小時',
+        locationNote: '阪急京都河原町站步行 3 分鐘',
+        priceJpy: 2500,
         transitScore: 5,
-        pros: '午間時段品嚐正宗 A5 神戶牛價格只要晚餐一半，餐後看神戶港海景超愜意。',
-        cons: '名店需提前線上預約訂位。',
+        pros: '有玻璃彩繪頂棚的「京都廚房」，不怕日曬雨淋，豆乳甜甜圈、玉子燒與潮牌服飾一次逛。',
+        cons: '市場規定不可邊走邊吃，需在店家指定內用區吃完再移動。',
+        authorId: 'm5',
+        status: 'voting',
+        createdAt: 1710000110,
+        votes: { m5: 'super', m2: 'like' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E9%8C%A6%E5%B8%82%E5%A0%B4',
+        imageUrl: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'ref_kyoto_kiyomizu',
+        category: 'spot',
+        name: '【參考推薦】京都清水寺 & 二年坂・三年坂散步',
+        region: '京都',
+        subtype: '經典必訪',
+        duration: '3 小時',
+        locationNote: '京阪清水五條站搭計程車 5 分鐘至清水道',
+        priceJpy: 1500,
+        transitScore: 3,
+        pros: '京都最具代表性清水舞台與和風石板老街，沿途伴手禮與吉卜力商店極具韻味。',
+        cons: '坡道與階梯較多，且人潮非常密集。',
+        authorId: 'm2',
+        status: 'voting',
+        createdAt: 1710000105,
+        votes: { m2: 'like', m4: 'super' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B8%85%E6%B0%B4%E5%AF%BA',
+        imageUrl: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'ref_kobe_animal',
+        category: 'spot',
+        name: '【參考推薦】神戶動物王國（全室內零距離互動動物園）',
+        region: '神戶',
+        subtype: '親子放電',
+        duration: '3~3.5 小時',
+        locationNote: '三宮站搭港灣人工島線至計算科學中心站出站即達',
+        priceJpy: 2200,
+        transitScore: 5,
+        pros: '全室內空調與遮雨花鳥溫室設計，水豚、企鵝、袋鼠、鯨頭鸛近在咫尺，長輩小孩零負擔。',
+        cons: '餵食體驗需自備百元日幣零錢，週末家庭客較多。',
+        authorId: 'm4',
+        status: 'voting',
+        createdAt: 1710000100,
+        votes: { m3: 'super', m4: 'super', m5: 'super' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E6%88%B6%E5%8B%95%E7%89%A9%E7%8E%8B%E5%9C%8B',
+        imageUrl: 'https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'ref_kobe_herb',
+        category: 'spot',
+        name: '【參考推薦】神戶布引香草園 & 空中纜車',
+        region: '神戶',
+        subtype: '自然風景',
+        duration: '2.5 小時',
+        locationNote: '地鐵新神戶站步行 5 分鐘搭纜車上山',
+        priceJpy: 2000,
+        transitScore: 4,
+        pros: '搭乘透明纜車俯瞰布引瀑布與神戶港灣全景，山頂歐風花園 6 月初夏百花盛開超好拍。',
+        cons: '山頂氣溫比平地略低 2~3 度，傍晚下山需留意末班纜車時間。',
+        authorId: 'm2',
+        status: 'voting',
+        createdAt: 1710000095,
+        votes: { m2: 'super', m5: 'super' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E6%88%B6%E5%B8%83%E5%BC%95%E9%A6%99%E8%8D%89%E5%9C%92',
+        imageUrl: 'https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'ref_kobe_arima',
+        category: 'spot',
+        name: '【參考推薦】有馬溫泉老街散步 & 金湯・銀湯足湯體驗',
+        region: '神戶',
+        subtype: '溫泉放鬆',
+        duration: '3 小時',
+        locationNote: '神戶三宮站搭電車或高速巴士約 30 分鐘直達',
+        priceJpy: 1800,
+        transitScore: 4,
+        pros: '日本三大古湯之一，免住宿也能泡「金之湯」日歸溫泉、吃現烤碳酸煎餅與和牛可樂餅。',
+        cons: '老街多為坡道，穿好走的鞋子較輕鬆。',
+        authorId: 'm5',
+        status: 'voting',
+        createdAt: 1710000090,
+        votes: { m1: 'like', m5: 'super' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=%E6%9C%89%E9%A6%AC%E6%BA%AB%E6%B3%89+%E9%87%91%E4%B9%8B%E6%B9%AF',
+        imageUrl: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'ref_kobe_maiko',
+        category: 'spot',
+        name: '【參考推薦】舞子海上散步道（明石海峽大橋跨海玻璃棧道）',
+        region: '神戶',
+        subtype: '自然風景',
+        duration: '1.5~2 小時',
+        locationNote: 'JR 舞子站 / 山陽電鐵舞子公園站步行 5 分鐘',
+        priceJpy: 300,
+        transitScore: 4,
+        pros: '走進世界級吊橋內部，站在距離海面 47 公尺的透明玻璃步道上俯瞰瀨戶內海與淡路島。',
+        cons: '距三宮市區約 20 分鐘車程，適合搭配神戶港灣順遊。',
         authorId: 'm1',
         status: 'voting',
-        createdAt: 1710000050,
-        votes: { m1: 'super', m2: 'like', m3: 'like', m4: 'super', m5: 'super' },
+        createdAt: 1710000085,
+        votes: { m1: 'super', m3: 'like' },
         comments: [],
-        url: '',
-        imageUrl: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80'
+        url: 'https://www.google.com/maps/search/?api=1&query=%E8%88%9E%E5%AD%90%E6%B5%B7%E4%B8%8A%E6%95%A3%E6%AD%A5%E9%81%93',
+        imageUrl: 'https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=900&q=80'
       },
-      // 4 Individual Hotels / Stays (Purely single-property comparison)
+
+      // === INDIVIDUAL HOTELS / STAYS (6) ===
       {
         id: 'stay_mimaru_namba',
         category: 'stay',
@@ -1034,20 +1466,18 @@
         region: '大阪',
         subtype: '公寓式酒店',
         capacity: '可住 6 人',
-        rooms: '連通家庭套房・2衛浴',
+        rooms: '連通家庭套房・2衛浴・大木桌客廳',
         locationNote: '距南海難波站步行 4 分鐘・樓下有超商',
         priceJpy: 7200,
         transitScore: 5,
-        pros: '有大木桌客廳、廚房與上下舖，電梯直達不扛行李，機場往返最輕鬆。',
+        pros: '有大木桌客廳、廚房與上下舖，電梯直達不扛行李，機場往返與搭車去京阪神都最順。',
         cons: '熱門家庭房型價格中上，需提早卡位。',
         authorId: 'm1',
         status: 'selected',
         createdAt: 1710000040,
         votes: { m1: 'super', m2: 'super', m3: 'super', m4: 'like', m5: 'super' },
-        comments: [
-          { memberId: 'm2', text: '零反對票！全家晚上可以買宵夜在客廳大木桌聊天。', ts: 1710000045 }
-        ],
-        url: '',
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=MIMARU+OSAKA+NAMBA',
         imageUrl: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80'
       },
       {
@@ -1057,7 +1487,7 @@
         region: '大阪',
         subtype: '包棟民宿',
         capacity: '可住 6~8 人',
-        rooms: '3房1廳・2衛浴・獨立洗衣機',
+        rooms: '3房1廳・2衛浴・獨立洗烘衣機',
         locationNote: '近難波 / 惠美須町站步行 5 分鐘',
         priceJpy: 5400,
         transitScore: 4,
@@ -1065,11 +1495,53 @@
         cons: '無電梯需走樓梯上二樓，無櫃檯人員（自助密碼鎖入住）。',
         authorId: 'm3',
         status: 'voting',
-        createdAt: 1710000030,
+        createdAt: 1710000035,
         votes: { m1: 'like', m2: 'like', m3: 'super', m4: 'super', m5: 'super' },
         comments: [],
-        url: '',
+        url: 'https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA+%E9%9B%A3%E6%B3%A2+%E5%8C%85%E6%A3%9F%E6%B0%91%E5%AE%BF+JS%E6%9B%89%E5%AE%85',
         imageUrl: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'stay_namba_oriental',
+        category: 'stay',
+        name: '難波東方飯店 Namba Oriental Hotel（千日前商店街中心）',
+        region: '大阪',
+        subtype: '飯店',
+        capacity: '可住 6 人 (兩間三人房)',
+        rooms: '雙套三人房・獨立乾濕分離衛浴',
+        locationNote: '南海難波站步行 3 分鐘・下樓即黑門市場與道頓堀',
+        priceJpy: 6800,
+        transitScore: 5,
+        pros: '地理位置無敵，正對千日前商店街、旁鄰黑門市場與高島屋，有房客免費飲料吧。',
+        cons: '非連通房型，需分兩間房入住。',
+        authorId: 'm2',
+        status: 'voting',
+        createdAt: 1710000030,
+        votes: { m1: 'super', m2: 'super', m3: 'like', m4: 'like', m5: 'super' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=Namba+Oriental+Hotel',
+        imageUrl: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'stay_shinsaibashi_bridge',
+        category: 'stay',
+        name: '心齋橋橋樑飯店 The Bridge Hotel Shinsaibashi',
+        region: '大阪',
+        subtype: '飯店',
+        capacity: '可住 6 人 (連通雙床房)',
+        rooms: '連通雙房・免費宵夜拉麵與啤酒飲料吧',
+        locationNote: 'Metro 心齋橋站步行 3 分鐘・鄰近美國村與大丸百貨',
+        priceJpy: 6500,
+        transitScore: 5,
+        pros: '每晚提供免費拉麵宵夜、生啤酒、冰淇淋與免費按摩椅，親子友善服務滿分。',
+        cons: '房間空間較精巧，大行李箱同時全開較緊湊。',
+        authorId: 'm4',
+        status: 'voting',
+        createdAt: 1710000025,
+        votes: { m1: 'like', m2: 'like', m3: 'super', m4: 'super', m5: 'like' },
+        comments: [],
+        url: 'https://www.google.com/maps/search/?api=1&query=The+Bridge+Hotel+Shinsaibashi',
+        imageUrl: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80'
       },
       {
         id: 'stay_kyoto_machiya',
@@ -1089,7 +1561,7 @@
         createdAt: 1710000020,
         votes: { m1: 'like', m2: 'super', m3: 'super', m4: 'super', m5: 'meh' },
         comments: [],
-        url: '',
+        url: 'https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD+%E5%9B%9B%E6%A2%9D%E5%A4%A7%E5%AE%AE+%E4%BA%AC%E7%94%BA%E5%AE%B6',
         imageUrl: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=900&q=80'
       },
       {
@@ -1110,7 +1582,7 @@
         createdAt: 1710000010,
         votes: { m1: 'super', m2: 'super', m3: 'like', m4: 'meh', m5: 'pass' },
         comments: [],
-        url: '',
+        url: 'https://www.google.com/maps/search/?api=1&query=%E6%9C%89%E9%A6%AC%E6%BA%AB%E6%B3%89+%E5%85%B5%E8%A1%9B%E5%90%91%E9%99%BD%E9%96%A3',
         imageUrl: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80'
       }
     ];
@@ -1137,7 +1609,7 @@
 
     let pendingConfirmAction = null;
 
-    // --- 4. Firebase Initialization & Realtime Listeners ---
+    // --- 4. Cloud Initialization & Realtime Listeners ---
     function getRoomSettingsRef(roomCode) {
       return doc(db, 'artifacts', appId, 'public', 'data', `kansai_single_rooms_${roomCode}`, 'settings');
     }
@@ -1149,7 +1621,6 @@
     async function initFirebaseAndSync() {
       updateCloudStatus('connecting', '雲端連線中...');
 
-      // Priority 1: Google Drive (Google Apps Script) if configured
       if (activeGasUrl && activeGasUrl.startsWith('https://script.google.com/')) {
         await initGasSync(activeGasUrl);
         return;
@@ -1198,7 +1669,6 @@
         updateCloudStatus('live', '🟢 Google 雲端同步中');
       }
 
-      // Poll every 6 seconds so family members see each other's updates automatically
       gasPollTimer = setInterval(() => {
         if (document.visibilityState === 'visible') {
           pullFromGas(gasUrl, false);
@@ -1299,6 +1769,378 @@
       updateCloudStatus('offline', '已清除自訂雲端網址');
       showToast('已清除自訂 Google 雲端網址', 'info');
     };
+
+    async function connectToRoom(roomCode) {
+      if (!isCloudConnected || !currentUser) return;
+
+      if (unsubscribeProposals) unsubscribeProposals();
+      if (unsubscribeSettings) unsubscribeSettings();
+
+      updateCloudStatus('connecting', '同步雲端房間中...');
+      document.getElementById('current-room-display').textContent = roomCode;
+
+      const settingsRef = getRoomSettingsRef(roomCode);
+      const settingsSnap = await getDoc(settingsRef);
+
+      if (!settingsSnap.exists()) {
+        await seedRoomData(roomCode);
+      }
+
+      unsubscribeSettings = onSnapshot(settingsRef, (docSnap) => {
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          if (Array.isArray(data.members) && data.members.length > 0) {
+            appState.members = data.members;
+            if (!appState.members.some(m => m.id === appState.currentMemberId)) {
+              appState.currentMemberId = appState.members[0].id;
+            }
+          }
+          if (typeof data.exchangeRate === 'number') {
+            appState.exchangeRate = data.exchangeRate;
+          }
+          renderAll();
+        }
+      }, (err) => {
+        console.error("Settings snapshot error:", err);
+        updateCloudStatus('error', '同步中斷');
+      });
+
+      const proposalsCol = getRoomProposalsCol(roomCode);
+      unsubscribeProposals = onSnapshot(proposalsCol, (querySnap) => {
+        const list = [];
+        querySnap.forEach((docItem) => {
+          list.push({ id: docItem.id, ...docItem.data() });
+        });
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        appState.proposals = list;
+        updateCloudStatus('live', '🟢 雲端即時同步中');
+        renderAll();
+      }, (err) => {
+        console.error("Proposals snapshot error:", err);
+        updateCloudStatus('error', '同步中斷');
+      });
+    }
+
+    async function seedRoomData(roomCode) {
+      const batch = writeBatch(db);
+      const settingsRef = getRoomSettingsRef(roomCode);
+      batch.set(settingsRef, {
+        members: DEFAULT_MEMBERS,
+        exchangeRate: 0.22,
+        updatedAt: Date.now()
+      });
+
+      INITIAL_PROPOSALS.forEach((item) => {
+        const itemRef = doc(getRoomProposalsCol(roomCode), item.id);
+        batch.set(itemRef, item);
+      });
+
+      await batch.commit();
+    }
+
+    function updateCloudStatus(state, text) {
+      const badge = document.getElementById('cloud-status-badge');
+      const label = document.getElementById('cloud-status-text');
+      if (!badge || !label) return;
+      label.textContent = text;
+      if (state === 'live') {
+        badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold bg-emerald-950/75 text-emerald-300 border border-emerald-400/40 px-2.5 py-0.5 rounded-full';
+      } else if (state === 'connecting') {
+        badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold bg-amber-950/75 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 rounded-full';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold bg-rose-950/75 text-rose-300 border border-rose-400/40 px-2.5 py-0.5 rounded-full';
+      }
+    }
+
+    // --- 5. Pure Single-Item Scoring & Formatting Utilities ---
+    function calculateScore(item) {
+      let score = 0;
+      let superCount = 0;
+      let likeCount = 0;
+      let mehCount = 0;
+      let passCount = 0;
+
+      const votes = item.votes || {};
+      Object.values(votes).forEach(v => {
+        if (v === 'super') { score += 2; superCount++; }
+        else if (v === 'like') { score += 1; likeCount++; }
+        else if (v === 'meh') { score += 0; mehCount++; }
+        else if (v === 'pass') { score -= 1; passCount++; }
+      });
+
+      const totalVoted = superCount + likeCount + mehCount + passCount;
+      const maxPossible = totalVoted * 2;
+      const approvalRate = maxPossible > 0 ? Math.max(0, Math.round((score / maxPossible) * 100)) : 0;
+
+      return { score, superCount, likeCount, mehCount, passCount, totalVoted, approvalRate };
+    }
+
+    function formatTwd(jpy) {
+      const twd = Math.round((Number(jpy) || 0) * appState.exchangeRate);
+      return twd.toLocaleString('zh-TW');
+    }
+
+    function getStatusConfig(category, status) {
+      if (status === 'selected') {
+        return {
+          label: category === 'stay' ? '✅ 確定入住' : '✅ 確定納入',
+          cls: 'bg-matcha text-white border-matcha'
+        };
+      }
+      if (status === 'backup') {
+        return {
+          label: '📌 候選備案',
+          cls: 'bg-slate-200 text-slate-700 border-slate-300'
+        };
+      }
+      return {
+        label: '🗳️ 家族票選中',
+        cls: 'bg-amber-100 text-amber-900 border-amber-300'
+      };
+    }
+
+    // --- 6. Render Pipeline ---
+    function renderAll() {
+      renderOperatorSelect();
+      renderKpiDashboard();
+      renderFilterDropdowns();
+      renderCardsGrid();
+      renderAnalyticsSection();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderOperatorSelect() {
+      const select = document.getElementById('operator-select');
+      select.innerHTML = appState.members.map(m =>
+        `<option value="${m.id}" ${m.id === appState.currentMemberId ? 'selected' : ''}>${m.avatar} ${m.name}</option>`
+      ).join('');
+      document.getElementById('exchange-rate-input').value = appState.exchangeRate;
+      document.getElementById('current-room-display').textContent = appState.roomCode;
+    }
+
+    function renderKpiDashboard() {
+      const spots = appState.proposals.filter(p => p.category === 'spot');
+      const stays = appState.proposals.filter(p => p.category === 'stay');
+
+      document.getElementById('kpi-total-count').textContent = appState.proposals.length;
+      document.getElementById('kpi-sub-count').innerHTML = `
+        <span class="bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md font-bold">🎡 景點/美食 ${spots.length} 件</span>
+        <span class="bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md font-bold">🏨 飯店/民宿 ${stays.length} 間</span>
+      `;
+
+      let totalVotesCast = 0;
+      const memberVoteCounts = {};
+      appState.members.forEach(m => { memberVoteCounts[m.id] = 0; });
+
+      appState.proposals.forEach(p => {
+        const votes = p.votes || {};
+        Object.keys(votes).forEach(mid => {
+          if (votes[mid]) {
+            totalVotesCast++;
+            if (memberVoteCounts[mid] !== undefined) {
+              memberVoteCounts[mid]++;
+            }
+          }
+        });
+      });
+
+      const maxPossibleVotes = Math.max(1, appState.proposals.length * appState.members.length);
+      const participationPct = Math.min(100, Math.round((totalVotesCast / maxPossibleVotes) * 100));
+
+      document.getElementById('kpi-total-votes').innerHTML = `${totalVotesCast} <span class="text-xs font-normal text-mist">總表態人次</span>`;
+      document.getElementById('kpi-participation-pct').textContent = `${participationPct}% 表態率`;
+
+      const progressContainer = document.getElementById('kpi-member-progress');
+      const totalItems = Math.max(1, appState.proposals.length);
+      progressContainer.innerHTML = appState.members.map(m => {
+        const count = memberVoteCounts[m.id] || 0;
+        const pct = Math.min(100, Math.round((count / totalItems) * 100));
+        return `
+          <div class="flex items-center gap-1.5 text-[11px]">
+            <span class="w-12 truncate font-medium text-ink">${m.avatar}${m.name}</span>
+            <div class="flex-1 bg-washi h-1.5 rounded-full overflow-hidden border border-washiBorder/60">
+              <div class="bg-terracotta h-full rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+            <span class="w-9 text-right text-[10px] text-mist font-mono">${count}/${appState.proposals.length}</span>
+          </div>
+        `;
+      }).join('');
+
+      if (spots.length > 0) {
+        const topSpot = [...spots].sort((a, b) => calculateScore(b).score - calculateScore(a).score)[0];
+        const sc = calculateScore(topSpot);
+        document.getElementById('kpi-top-spot-city').textContent = `${topSpot.region} · ${topSpot.subtype}`;
+        document.getElementById('kpi-top-spot-score').textContent = `${sc.score} 分 (🔥${sc.superCount})`;
+        document.getElementById('kpi-top-spot-name').textContent = topSpot.name;
+        document.getElementById('kpi-top-spot-price').textContent = topSpot.priceJpy > 0
+          ? `單次人均：¥${topSpot.priceJpy.toLocaleString()} (≈ NT$${formatTwd(topSpot.priceJpy)})`
+          : '單次人均：免費 / 現場自由消費';
+      } else {
+        document.getElementById('kpi-top-spot-city').textContent = '-';
+        document.getElementById('kpi-top-spot-score').textContent = '0 分';
+        document.getElementById('kpi-top-spot-name').textContent = '尚無景點提案';
+        document.getElementById('kpi-top-spot-price').textContent = '單次人均估算：-';
+      }
+
+      if (stays.length > 0) {
+        const topStay = [...stays].sort((a, b) => calculateScore(b).score - calculateScore(a).score)[0];
+        const sc = calculateScore(topStay);
+        document.getElementById('kpi-top-stay-city').textContent = `${topStay.region} · ${topStay.subtype}`;
+        document.getElementById('kpi-top-stay-score').textContent = `${sc.score} 分 (🔥${sc.superCount})`;
+        document.getElementById('kpi-top-stay-name').textContent = topStay.name;
+        document.getElementById('kpi-top-stay-price').textContent = topStay.priceJpy > 0
+          ? `每晚人均：¥${topStay.priceJpy.toLocaleString()} (≈ NT$${formatTwd(topStay.priceJpy)})`
+          : '每晚人均估算：尚未填寫';
+      } else {
+        document.getElementById('kpi-top-stay-city').textContent = '-';
+        document.getElementById('kpi-top-stay-score').textContent = '0 分';
+        document.getElementById('kpi-top-stay-name').textContent = '尚無住宿提案';
+        document.getElementById('kpi-top-stay-price').textContent = '每晚人均估算：-';
+      }
+    }
+
+    function renderFilterDropdowns() {
+      const isStays = appState.activeTab === 'stays';
+      const subtypeSelect = document.getElementById('filter-subtype');
+      const subtypes = isStays ? SUBTYPES_MAP.stay : SUBTYPES_MAP.spot;
+
+      document.getElementById('filter-subtype-label').textContent = isStays ? '🏠 住宿型態篩選' : '🏷️ 景點類型篩選';
+      subtypeSelect.innerHTML = `<option value="all">全部類型 (${subtypes.length}種)</option>` +
+        subtypes.map(s => `<option value="${s}" ${appState.filters.subtype === s ? 'selected' : ''}>${s}</option>`).join('');
+
+      const statusSelect = document.getElementById('filter-status');
+      const selectedLabel = isStays ? '✅ 確定入住' : '✅ 確定納入';
+      statusSelect.innerHTML = `
+        <option value="all" ${appState.filters.status === 'all' ? 'selected' : ''}>全部狀態</option>
+        <option value="voting" ${appState.filters.status === 'voting' ? 'selected' : ''}>🗳️ 家族票選中</option>
+        <option value="selected" ${appState.filters.status === 'selected' ? 'selected' : ''}>${selectedLabel}</option>
+        <option value="backup" ${appState.filters.status === 'backup' ? 'selected' : ''}>📌 候選備案</option>
+      `;
+
+      const sortSelect = document.getElementById('filter-sort');
+      const priceAscLabel = isStays ? '💰 每晚人均低到高' : '💰 單次花費低到高';
+      sortSelect.innerHTML = `
+        <option value="score_desc" ${appState.filters.sort === 'score_desc' ? 'selected' : ''}>🔥 家族人氣最高分</option>
+        <option value="price_asc" ${appState.filters.sort === 'price_asc' ? 'selected' : ''}>${priceAscLabel}</option>
+        <option value="transit_desc" ${appState.filters.sort === 'transit_desc' ? 'selected' : ''}>🚇 交通便利最高</option>
+        <option value="newest" ${appState.filters.sort === 'newest' ? 'selected' : ''}>🆕 最新新增提案</option>
+      `;
+    }
+
+    function getFilteredProposals() {
+      const targetCategory = appState.activeTab === 'stays' ? 'stay' : 'spot';
+      let list = appState.proposals.filter(p => p.category === targetCategory);
+
+      if (appState.filters.region !== 'all') {
+        list = list.filter(p => p.region === appState.filters.region);
+      }
+      if (appState.filters.subtype !== 'all') {
+        list = list.filter(p => p.subtype === appState.filters.subtype);
+      }
+      if (appState.filters.status !== 'all') {
+        list = list.filter(p => p.status === appState.filters.status);
+      }
+
+      list.sort((a, b) => {
+        if (appState.filters.sort === 'score_desc') {
+          return calculateScore(b).score - calculateScore(a).score;
+        }
+        if (appState.filters.sort === 'price_asc') {
+          return (a.priceJpy || 0) - (b.priceJpy || 0);
+        }
+        if (appState.filters.sort === 'transit_desc') {
+          return (b.transitScore || 0) - (a.transitScore || 0);
+        }
+        if (appState.filters.sort === 'newest') {
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        }
+        return 0;
+      });
+
+      return list;
+    }
+
+    function renderCardsGrid() {
+      const grid = document.getElementById('proposals-grid');
+      const list = getFilteredProposals();
+      document.getElementById('result-count-badge').textContent = `顯示 ${list.length} 件單品`;
+
+      if (list.length === 0) {
+        const isStays = appState.activeTab === 'stays';
+        grid.innerHTML = `
+          <div class="col-span-full bg-washiCard rounded-2xl p-10 text-center border border-dashed border-washiBorder space-y-3">
+            <div class="text-4xl">${isStays ? '🏨' : '🎡'}</div>
+            <h3 class="font-serif-jp font-bold text-lg text-indigoJp">目前沒有符合篩選條件的${isStays ? '飯店 / 民宿' : '景點 / 美食'}單品</h3>
+            <p class="text-xs text-mist">試著切換上方城市篩選，或點擊右上角按鈕新增全家人想去的單一地點！</p>
+            <button onclick="openAddModal()" class="bg-terracotta hover:bg-terracottaLight text-white text-xs font-bold px-4 py-2 rounded-xl shadow">
+              ➕ 立即新增提案
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => createProposalCardHtml(item)).join('');
+    }
+
+    function createProposalCardHtml(item) {
+      const stats = calculateScore(item);
+      const statusCfg = getStatusConfig(item.category, item.status);
+      const author = appState.members.find(m => m.id === item.authorId) || { name: '家人', avatar: '🧑🏻' };
+      const myVote = (item.votes || {})[appState.currentMemberId] || null;
+      const cityGrad = THEME_COVERS[item.region] || 'from-slate-800 to-slate-700';
+      const cityBadgeClass = CITY_BADGE_STYLES[item.region] || 'bg-slate-100 text-slate-800';
+
+      const bannerHtml = item.imageUrl && item.imageUrl.trim() !== ''
+        ? `<div class="h-36 w-full bg-slate-200 overflow-hidden relative">
+             <img src="${item.imageUrl}" alt="${item.name}" onerror="this.parentElement.innerHTML='<div class=\\'h-36 w-full bg-gradient-to-br ${cityGrad} flex items-center justify-center text-white font-serif-jp text-2xl font-bold tracking-widest opacity-90\\'>${item.region} · ${item.subtype}</div>'" class="w-full h-full object-cover transition duration-500 hover:scale-105">
+           </div>`
+        : `<div class="h-24 w-full bg-gradient-to-br ${cityGrad} px-4 flex items-center justify-between text-white relative overflow-hidden">
+             <span class="font-serif-jp text-lg font-bold tracking-wider opacity-95">${item.region} · ${item.subtype}</span>
+             <span class="text-3xl opacity-25 font-serif-jp font-black">${item.region}</span>
+           </div>`;
+
+      const priceDisplay = item.priceJpy > 0
+        ? `<span class="font-bold text-indigoJp">¥${item.priceJpy.toLocaleString()}</span> <span class="text-mist">(≈ NT$${formatTwd(item.priceJpy)}${item.category === 'stay' ? '/晚/人' : '/人'})</span>`
+        : `<span class="font-bold text-matcha">${item.category === 'stay' ? '價格待補' : '免費 / 現場消費'}</span>`;
+
+      const detailsHtml = item.category === 'stay'
+        ? `<div class="bg-washi rounded-xl p-2.5 border border-washiBorder/80 text-xs space-y-1">
+             <div class="flex items-center justify-between">
+               <span class="text-mist">👥 容納與房型：</span>
+               <span class="font-bold text-ink">${item.capacity || '可住 6 人'} · ${item.rooms || ''}</span>
+             </div>
+             <div class="flex items-center justify-between">
+               <span class="text-mist">💰 每晚人均單價：</span>
+               <span>${priceDisplay}</span>
+             </div>
+             ${item.locationNote ? `<div class="text-[11px] text-indigoJp font-medium pt-0.5 border-t border-washiBorder/60">🚇 ${item.locationNote}</div>` : ''}
+           </div>`
+        : `<div class="bg-washi rounded-xl p-2.5 border border-washiBorder/80 text-xs space-y-1">
+             <div class="flex items-center justify-between">
+               <span class="text-mist">⏱️ 建議停留：</span>
+               <span class="font-bold text-ink">${item.duration || '2~3 小時'}</span>
+             </div>
+             <div class="flex items-center justify-between">
+               <span class="text-mist">💰 單次人均花費：</span>
+               <span>${priceDisplay}</span>
+             </div>
+             ${item.locationNote ? `<div class="text-[11px] text-indigoJp font-medium pt-0.5 border-t border-washiBorder/60">📍 ${item.locationNote}</div>` : ''}
+           </div>`;
+
+      const voterBadges = appState.members.map(m => {
+        const v = (item.votes || {})[m.id];
+        if (!v) {
+          return `<span title="${m.name}: 尚未投票" class="text-xs px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-400 border border-slate-200 opacity-60">${m.avatar}</span>`;
+        }
+        const emojiMap = { super: '🔥', like: '❤️', meh: '🤔', pass: '❌' };
+        const ringMap = {
+          super: 'bg-amber-50 border-amber-300 text-amber-900',
+          like: 'bg-pink-50 border-pink-300 text-pink-900',
+          meh: 'bg-slate-100 border-slate-300 text-slate-700',
+          pass: 'bg-red-50 border-red-200 text-red-700'
+        };
+        const labelMap = { super: '超推 (+2)', like: '喜歡 (+1)', meh: '還好 (0)', pass: 'Pass (-1)' };
         return `<span title="${m.name}: ${labelMap[v]}" class="text-xs px-1.5 py-0.5 rounded-md border ${ringMap[v]} font-medium">${m.avatar}${emojiMap[v]}</span>`;
       }).join('');
 
@@ -1313,7 +2155,6 @@
           <div>
             ${bannerHtml}
             <div class="p-4 pb-3 space-y-2.5">
-              <!-- Badges Row: City + Subtype + Status Toggle -->
               <div class="flex items-center justify-between gap-1.5 flex-wrap">
                 <div class="flex items-center gap-1.5">
                   <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${cityBadgeClass}">${item.region}</span>
@@ -1324,7 +2165,6 @@
                 </button>
               </div>
 
-              <!-- Title & Score -->
               <div class="flex items-start justify-between gap-2">
                 <h3 class="font-serif-jp font-bold text-base sm:text-lg text-ink leading-snug">${item.name}</h3>
                 <div class="shrink-0 text-right bg-washi border border-washiBorder rounded-xl px-2 py-1">
@@ -1333,10 +2173,8 @@
                 </div>
               </div>
 
-              <!-- Single-Item Hardware / Practical Info -->
               ${detailsHtml}
 
-              <!-- Pros & Cons -->
               <div class="space-y-1 text-xs text-mist">
                 ${item.pros ? `<p class="leading-relaxed"><span class="font-bold text-matcha">👍 亮點：</span>${item.pros}</p>` : ''}
                 ${item.cons ? `<p class="leading-relaxed"><span class="font-bold text-terracotta">⚠️ 備註：</span>${item.cons}</p>` : ''}
@@ -1344,15 +2182,12 @@
             </div>
           </div>
 
-          <!-- Bottom Section: Member Votes + 4-tier Vote Buttons + Discussion & Tools -->
           <div class="bg-washi/90 border-t border-washiBorder p-3.5 space-y-2.5">
-            <!-- Member Votes Badges + Proposer -->
             <div class="flex items-center justify-between gap-1">
               <div class="flex flex-wrap gap-1">${voterBadges}</div>
               <span class="text-[10px] text-mist font-medium shrink-0">提案：${author.avatar}${author.name}</span>
             </div>
 
-            <!-- 4-Tier Voting Buttons (🔥超推 / ❤️喜歡 / 🤔還好 / ❌Pass) -->
             <div class="grid grid-cols-4 gap-1">
               <button onclick="castVote('${item.id}', 'super')" class="py-1.5 px-1 rounded-xl text-[11px] font-bold border transition flex flex-col sm:flex-row items-center justify-center gap-0.5 ${myVote === 'super' ? 'bg-terracotta text-white border-terracotta vote-btn-active' : 'bg-white text-ink border-washiBorder hover:border-terracotta'}">
                 <span>🔥</span><span>超推</span>
@@ -1368,7 +2203,6 @@
               </button>
             </div>
 
-            <!-- Quick Links & Collapsible Discussion Thread -->
             <div class="pt-1.5 border-t border-washiBorder/80 space-y-2">
               <div class="flex items-center justify-between gap-1 text-xs">
                 <a href="${mapsLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-indigoJp hover:text-terracotta font-bold bg-white border border-washiBorder px-2.5 py-1 rounded-lg transition">
@@ -1388,7 +2222,6 @@
                 </div>
               </div>
 
-              <!-- Discussion Thread -->
               <div id="comment-panel-${item.id}" class="${commentsList.length > 0 ? '' : 'hidden'} space-y-1.5 pt-1">
                 ${commentsList.map(c => {
                   const cm = appState.members.find(m => m.id === c.memberId) || { name: '家人', avatar: '💬' };
@@ -1658,7 +2491,6 @@
       const memberId = appState.currentMemberId;
       if (!item.votes) item.votes = {};
 
-      // Toggle off if clicking the same vote again
       const nextVote = item.votes[memberId] === voteType ? null : voteType;
       if (nextVote) {
         item.votes[memberId] = nextVote;
@@ -1784,7 +2616,6 @@
       const banner = document.getElementById('ai-status-banner');
       const bannerMsg = document.getElementById('ai-status-msg');
 
-      // Loading UI state
       btn.disabled = true;
       btn.classList.add('opacity-75', 'cursor-wait');
       btnIcon.textContent = '⏳';
@@ -1801,9 +2632,9 @@
 5. locationNote：填寫具體交通位置與最近車站步行時間（例如：距地鐵難波站步行 4 分鐘）。
 6. costJpy：填寫預估單次人均花費或每晚人均住宿費（日圓整數，免費景點填 0）。
 7. rating：評估家族友善與交通便利度（1 到 5 的整數）。
-8. pros：條列 2~3 點具體推薦理由與家族旅遊亮點（繁體中文，簡潔有力，可用「• 」開頭換行）。
+8. pros：條列 2~3 點具體推薦理由與家族旅遊亮點（繁體中文，簡潔有力）。
 9. cons：條列 2 點實用注意事項或潛在缺點（例如需提前預約、排隊久、無電梯需搬行李、坡道較多等，繁體中文）。
-10. unsplashKeyword：提供 2~3 個精準的英文攝影關鍵字（例如 "kyoto kiyomizudera temple" 或 "japanese modern apartment interior"）。`;
+10. unsplashKeyword：提供 2~3 個精準的英文攝影關鍵字。`;
 
       const apiKey = "";
       const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
@@ -1835,16 +2666,13 @@
         const resultJson = await fetchGeminiWithBackoff(apiUrl, payload);
         if (!resultJson) throw new Error("Empty AI response");
 
-        // 1. Apply City
         if (['大阪', '京都', '神戶'].includes(resultJson.city)) {
           document.getElementById('form-region').value = resultJson.city;
         }
 
-        // 2. Apply Subtype (fallback to first valid option if needed)
         const matchedSubtype = validSubtypes.includes(resultJson.category) ? resultJson.category : validSubtypes[0];
         document.getElementById('form-subtype').value = matchedSubtype;
 
-        // 3. Apply Duration / Stay Specs & Location Note
         if (category === 'stay') {
           document.getElementById('form-capacity').value = resultJson.capacity || '可住 6 人';
           document.getElementById('form-rooms').value = resultJson.duration || '家庭連通房型・2衛浴';
@@ -1855,7 +2683,6 @@
           document.getElementById('form-spot-location').value = resultJson.locationNote || '';
         }
 
-        // 4. Apply Price & Rating
         const costJpy = Math.max(0, parseInt(resultJson.costJpy, 10) || 0);
         document.getElementById('form-price-jpy').value = costJpy;
         updateFormTwdPreview();
@@ -1863,28 +2690,23 @@
         const ratingVal = Math.min(5, Math.max(2, parseInt(resultJson.rating, 10) || 4));
         document.getElementById('form-transit-score').value = String(ratingVal);
 
-        // 5. Apply Pros & Cons
         document.getElementById('form-pros').value = resultJson.pros || '';
         document.getElementById('form-cons').value = resultJson.cons || '';
 
-        // 6. Auto-generate Google Maps URL & Live Embedded Map Preview
         const selectedCity = document.getElementById('form-region').value;
         const mapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(selectedCity + ' ' + queryName)}`;
         document.getElementById('form-url').value = mapsSearchUrl;
         updateEmbeddedMapPreview(selectedCity, queryName);
 
-        // 7. Auto-select High-Quality Curated Cover Image & Preview
         const selectedPhoto = pickSmartCuratedPhoto(selectedCity, category, matchedSubtype, resultJson.unsplashKeyword);
         document.getElementById('form-image').value = selectedPhoto;
         showCoverPreview(selectedPhoto);
 
-        // Show editable confirmation banner
         bannerMsg.textContent = '✨ 已由 AI 自動產生資訊、地圖與封面照，您可自由修改任何欄位！';
         banner.classList.remove('hidden');
         showToast('✨ AI 已自動補全所有地點資訊！可繼續微調後儲存', 'success');
       } catch (err) {
         console.error("AI auto-fill failed:", err);
-        // Smart local fallback so the user still gets instant map, photo & helpful template
         const fallbackCity = detectCityFromText(queryName);
         document.getElementById('form-region').value = fallbackCity;
         const mapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fallbackCity + ' ' + queryName)}`;
@@ -1897,7 +2719,7 @@
 
         bannerMsg.textContent = '📍 已自動定位 Google 地圖並配對封面照，歡迎補充推薦理由與注意事項！';
         banner.classList.remove('hidden');
-        showToast('已自動定位地圖與封面照（AI 連線忙碌中，可手動微調欄位）', 'info');
+        showToast('已自動定位地圖與封面照（可手動微調欄位）', 'info');
       } finally {
         btn.disabled = false;
         btn.classList.remove('opacity-75', 'cursor-wait');
@@ -1906,8 +2728,8 @@
       }
     };
 
-    async function fetchGeminiWithBackoff(url, payload, maxRetries = 3) {
-      let delay = 1000;
+    async function fetchGeminiWithBackoff(url, payload, maxRetries = 2) {
+      let delay = 800;
       for (let attempt = 0; attempt <= maxRetries; attempt++) {
         try {
           const response = await fetch(url, {
@@ -2156,7 +2978,6 @@
       const url = document.getElementById('form-url').value.trim();
       const imageUrl = document.getElementById('form-image').value.trim();
 
-      // Handle Author
       let authorId = document.getElementById('form-author-select').value;
       if (authorId === '__NEW__') {
         const newName = document.getElementById('form-new-author').value.trim();
@@ -2373,6 +3194,14 @@
           cons: it.cons || '',
           url: mapsUrl,
           imageUrl: photoUrl,
+          authorId,
+          status: 'voting',
+          createdAt: now - idx,
+          votes: { [authorId]: 'super' },
+          comments: []
+        };
+      });
+
       if (cloudProvider === 'gas') {
         if (mode === 'replace') {
           appState.proposals = newProposals;
@@ -2478,27 +3307,6 @@
       if (cloudProvider === 'gas') {
         await pushFullStateToGas();
       } else if (isCloudConnected && currentUser) {
-        try {
-          await updateDoc(getRoomSettingsRef(appState.roomCode), {
-            members: appState.members,
-            updatedAt: Date.now()
-          });
-        } catch (err) {
-          console.error(err);
-        }
-      }
-    };
-
-    window.removeFamilyMember = async function(memberId) {
-      if (appState.members.length <= 1) return;
-      appState.members = appState.members.filter(m => m.id !== memberId);
-      if (appState.currentMemberId === memberId) {
-        appState.currentMemberId = appState.members[0].id;
-      }
-      renderMemberListModal();
-      renderAll();
-
-      if (isCloudConnected && currentUser) {
         try {
           await updateDoc(getRoomSettingsRef(appState.roomCode), {
             members: appState.members,
@@ -2629,7 +3437,7 @@
         descEl.textContent = '此操作將會刪除目前雲端房間中的所有景點與飯店單品提案，讓全家人從一張空白清單重新建立自己的提案。';
       } else {
         titleEl.textContent = '🔄 重新載入精選單品範本？';
-        descEl.textContent = '此操作將會清除目前房間的提案，並重新載入 6 件精選京阪神景點/美食與 4 間精選飯店/包棟民宿範本。';
+        descEl.textContent = '此操作將會清除目前房間的提案，並重新載入 28 件京阪神景點/美食（含您的暫定規劃與精選參考）與 6 間精選飯店/包棟民宿範本。';
       }
 
       document.getElementById('confirm-action-modal').classList.remove('hidden');
