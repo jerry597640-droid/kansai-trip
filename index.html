@@ -109,9 +109,19 @@
             <span>雲端設定</span>
           </button>
 
+          <button onclick="openAdminModal()" id="admin-mode-btn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow">
+            <i data-lucide="shield" class="w-4 h-4"></i>
+            <span id="admin-mode-btn-text">管理員鎖定</span>
+          </button>
+
           <button onclick="openBatchImportModal()" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow">
             <i data-lucide="list-plus" class="w-4 h-4"></i>
             <span>批次匯入清單</span>
+          </button>
+
+          <button onclick="openExportResultsModal()" class="px-3 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 border border-sky-500/50 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>匯出投票結果</span>
           </button>
 
           <button onclick="openProposalModal()" class="px-4 py-2 rounded-xl bg-vermilion-500 hover:bg-vermilion-600 text-white text-xs sm:text-sm font-bold shadow-md transition flex items-center gap-1.5">
@@ -148,69 +158,89 @@
   <!-- ================= MAIN CONTENT ================= -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
 
-    <!-- Top Summary KPIs -->
+    <!-- Top Summary KPIs (Enhanced Executive Dashboard) -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-washi-200 flex flex-col justify-between">
+      <!-- Card 1: Proposals & City Breakdown -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-washi-200 border-t-4 border-t-indigo-900 flex flex-col justify-between relative overflow-hidden">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-slate-500">單品提案總數</span>
+          <span class="text-xs font-black text-slate-600 tracking-wide">單品提案總規模</span>
           <span class="p-2 rounded-xl bg-indigo-50 text-indigo-900"><i data-lucide="layers" class="w-4 h-4"></i></span>
         </div>
-        <div class="mt-2 flex items-baseline gap-2">
-          <span id="kpi-total-proposals" class="text-2xl font-black text-slate-900">0</span>
-          <span class="text-xs text-slate-500">件獨立標的</span>
+        <div class="mt-2 flex items-baseline justify-between">
+          <div class="flex items-baseline gap-1.5">
+            <span id="kpi-total-proposals" class="text-3xl font-black text-indigo-950">0</span>
+            <span class="text-xs font-bold text-slate-500">件獨立標的</span>
+          </div>
+          <span id="kpi-selected-summary" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">已定案 0</span>
         </div>
-        <div id="kpi-category-breakdown" class="mt-1.5 text-xs text-slate-600 flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-semibold">🎡 景點/美食 0 件</span>
-          <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-800 font-semibold">🏨 飯店/民宿 0 間</span>
+        <div id="kpi-category-breakdown" class="mt-2.5 pt-2 border-t border-slate-100 text-[11px] text-slate-600 flex items-center justify-between gap-1.5">
+          <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-bold">🎡 景點 0</span>
+          <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-800 font-bold">🏨 住宿 0</span>
+        </div>
+        <div id="kpi-city-breakdown" class="mt-1.5 text-[11px] text-slate-500 flex items-center justify-between font-semibold">
+          <span>大阪 0・京都 0・神戶 0</span>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-washi-200 flex flex-col justify-between">
+      <!-- Card 2: Voting Participation & Progress Bar -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-washi-200 border-t-4 border-t-rose-500 flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-slate-500">家族投票參與熱度</span>
+          <span class="text-xs font-black text-slate-600 tracking-wide">家族投票參與熱度</span>
           <span class="p-2 rounded-xl bg-rose-50 text-rose-600"><i data-lucide="heart-handshake" class="w-4 h-4"></i></span>
         </div>
-        <div class="mt-2 flex items-baseline gap-2">
-          <span id="kpi-total-votes" class="text-2xl font-black text-rose-600">0</span>
-          <span class="text-xs text-slate-500">總表態人次</span>
+        <div class="mt-2 flex items-baseline justify-between">
+          <div class="flex items-baseline gap-1.5">
+            <span id="kpi-total-votes" class="text-3xl font-black text-rose-600">0</span>
+            <span class="text-xs font-bold text-slate-500">總表態人次</span>
+          </div>
+          <span id="kpi-participation-rate" class="text-xs font-black px-2 py-0.5 rounded-full bg-rose-50 text-rose-700">0% 表態率</span>
         </div>
-        <div class="mt-1.5 text-xs text-slate-500 flex items-center justify-between">
-          <span id="kpi-members-count">共 4 位家族成員</span>
-          <span id="kpi-participation-rate" class="font-bold text-emerald-600">0% 表態率</span>
+        <div class="mt-2.5 space-y-1.5">
+          <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+            <div id="kpi-participation-bar" class="h-full rounded-full bg-gradient-to-r from-rose-500 to-amber-500 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-500 font-semibold">
+            <span id="kpi-members-count">共 4 位家族成員</span>
+            <span id="kpi-current-voter-label" class="text-indigo-900 font-bold">操作：爸爸</span>
+          </div>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-washi-200 flex flex-col justify-between">
+      <!-- Card 3: Top Spot Champion -->
+      <div class="bg-gradient-to-br from-white to-amber-50/50 rounded-2xl p-4 shadow-sm border border-washi-200 border-t-4 border-t-amber-500 flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-slate-500">🏆 人氣王景點單品</span>
-          <span class="p-2 rounded-xl bg-amber-50 text-amber-600"><i data-lucide="compass" class="w-4 h-4"></i></span>
+          <span class="text-xs font-black text-amber-950 tracking-wide">🏆 人氣王景點單品</span>
+          <span class="p-2 rounded-xl bg-amber-100 text-amber-700"><i data-lucide="compass" class="w-4 h-4"></i></span>
         </div>
         <div class="mt-2">
           <div class="flex items-center justify-between gap-1">
             <span id="kpi-top-spot-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">-</span>
-            <span id="kpi-top-spot-score" class="text-sm font-black text-vermilion-600">0 分</span>
+            <span id="kpi-top-spot-score" class="text-base font-black text-vermilion-600">0 分</span>
           </div>
-          <p id="kpi-top-spot-name" class="text-sm font-bold text-slate-800 truncate mt-1">尚無景點提案</p>
+          <p id="kpi-top-spot-name" class="text-sm font-black text-slate-900 truncate mt-1.5">尚無景點提案</p>
         </div>
-        <div class="mt-1 text-xs text-slate-500">
-          單次人均估算：<span id="kpi-top-spot-cost" class="font-bold text-slate-800">-</span>
+        <div class="mt-2 pt-2 border-t border-amber-200/50 text-[11px] text-slate-600 flex items-center justify-between">
+          <span>單次人均估算</span>
+          <span id="kpi-top-spot-cost" class="font-black text-slate-800">-</span>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-washi-200 flex flex-col justify-between">
+      <!-- Card 4: Top Stay Champion -->
+      <div class="bg-gradient-to-br from-white to-emerald-50/50 rounded-2xl p-4 shadow-sm border border-washi-200 border-t-4 border-t-emerald-600 flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-slate-500">🏆 人氣王飯店 / 民宿</span>
-          <span class="p-2 rounded-xl bg-emerald-50 text-emerald-700"><i data-lucide="bed-double" class="w-4 h-4"></i></span>
+          <span class="text-xs font-black text-emerald-950 tracking-wide">🏆 人氣王飯店 / 民宿</span>
+          <span class="p-2 rounded-xl bg-emerald-100 text-emerald-700"><i data-lucide="bed-double" class="w-4 h-4"></i></span>
         </div>
         <div class="mt-2">
           <div class="flex items-center justify-between gap-1">
             <span id="kpi-top-stay-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">-</span>
-            <span id="kpi-top-stay-score" class="text-sm font-black text-vermilion-600">0 分</span>
+            <span id="kpi-top-stay-score" class="text-base font-black text-emerald-700">0 分</span>
           </div>
-          <p id="kpi-top-stay-name" class="text-sm font-bold text-slate-800 truncate mt-1">尚無住宿提案</p>
+          <p id="kpi-top-stay-name" class="text-sm font-black text-slate-900 truncate mt-1.5">尚無住宿提案</p>
         </div>
-        <div class="mt-1 text-xs text-slate-500">
-          每晚人均估算：<span id="kpi-top-stay-cost" class="font-bold text-slate-800">-</span>
+        <div class="mt-2 pt-2 border-t border-emerald-200/50 text-[11px] text-slate-600 flex items-center justify-between">
+          <span>每晚人均估算</span>
+          <span id="kpi-top-stay-cost" class="font-black text-slate-800">-</span>
         </div>
       </div>
     </section>
@@ -355,30 +385,43 @@
 
       <!-- Member Preference Matrix -->
       <div class="bg-white rounded-2xl p-5 shadow-sm border border-washi-200">
-        <div class="mb-4">
-          <h3 class="text-base font-black text-indigo-950 flex items-center gap-2">
-            <i data-lucide="grid" class="w-4 h-4 text-vermilion-500"></i>
-            <span>全家族成員 × 單品提案表態總表</span>
-          </h3>
-          <p class="text-xs text-slate-500 mt-0.5">一眼看清誰還沒投票，以及哪些景點或飯店達成「全員零反對」共識</p>
+        <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-black text-indigo-950 flex items-center gap-2">
+              <i data-lucide="grid" class="w-4 h-4 text-vermilion-500"></i>
+              <span>全家族成員 × 單品提案表態總表</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">一眼看清誰還沒投票，以及哪些景點或飯店達成「全員零反對」共識</p>
+          </div>
+          <button onclick="openExportResultsModal()" class="px-3.5 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-sm shrink-0 self-start sm:self-auto">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>匯出最終投票結果報表</span>
+          </button>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
             <thead>
-              <tr id="matrix-header-row" class="border-b-2 border-washi-200 text-slate-600"></tr>
+              <tr id="matrix-header-row" class="border-b-2 border-washi-200 text-slate-500"></tr>
             </thead>
             <tbody id="matrix-body-rows" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
       </div>
 
-      <!-- Room Data Management -->
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-washi-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <!-- Room Data Management & Admin Controls -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-washi-200 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
         <div>
-          <h4 class="text-sm font-black text-slate-800">🛠️ 房間清單重置與精選範本</h4>
-          <p class="text-xs text-slate-500 mt-0.5">若想重新開始投票，可一鍵清空房間資料，或重新載入「京阪神必訪景點 + 熱門飯店範本庫」並同步至 Google 試算表。</p>
+          <div class="flex items-center gap-2">
+            <h4 class="text-sm font-black text-slate-800">🛡️ 管理員資料重置與分數歸零控制台</h4>
+            <span id="analytics-admin-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">需管理員權限</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">保留所有景點與飯店清單將投票分數一鍵歸零，或重置房間資料（需解鎖管理員權限才能執行，避免家人誤按）。</p>
         </div>
-        <div class="flex flex-wrap gap-2">
+        <div id="admin-console-buttons" class="flex flex-wrap gap-2">
+          <button onclick="confirmAction('reset_votes')" class="px-3.5 py-2 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-amber-300 font-bold text-xs transition flex items-center gap-1.5 shadow-sm">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>一鍵將投票分數歸零</span>
+          </button>
           <button onclick="confirmAction('seed')" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs transition">
             重新載入京阪神精選範本
           </button>
@@ -624,84 +667,71 @@
     </div>
   </div>
 
-  <!-- ================= MODAL 3: FAMILY MEMBER MANAGER ================= -->
-  <div id="member-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-washi-200 animate-pop">
+  <!-- ================= MODAL 7: ADMIN PERMISSION & SECURITY ================= -->
+  <div id="admin-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-washi-200 animate-pop my-8">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
         <h3 class="text-lg font-black text-indigo-950 flex items-center gap-2">
-          <i data-lucide="users" class="w-5 h-5 text-vermilion-500"></i>
-          <span>家族投票成員管理</span>
+          <i data-lucide="shield-check" class="w-5 h-5 text-amber-600"></i>
+          <span>管理員權限控制台</span>
         </h3>
-        <button onclick="closeModal('member-modal')" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+        <button onclick="closeModal('admin-modal')" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <div class="mt-4 space-y-4">
-        <form onsubmit="handleAddMember(event)" class="flex gap-2">
-          <input type="text" id="new-member-name" required placeholder="輸入家人稱呼（如：阿公、小姑、表弟）" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold focus:outline-none focus:border-indigo-900" />
-          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white text-sm font-bold shrink-0">
-            新增
-          </button>
-        </form>
-
-        <div>
-          <p class="text-xs font-bold text-slate-500 mb-2">點擊成員可切換為「目前投票身分」：</p>
-          <div id="member-modal-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+      <!-- Locked View -->
+      <div id="admin-locked-view" class="mt-4 space-y-4 text-xs">
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-amber-950 space-y-1">
+          <div class="font-black text-sm">🔒 目前為「一般家人模式」</div>
+          <p class="text-amber-800 leading-relaxed">
+            一般家人可自由投票、留言與新增提案；<strong>「刪除單品、一鍵投票分數歸零、清空清單、修改匯率與 Google 雲端設定」</strong>已受保護鎖定。
+          </p>
         </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- ================= MODAL 4: ROOM SYNC / SWITCHER ================= -->
-  <div id="room-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-washi-200 animate-pop">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-        <h3 class="text-lg font-black text-indigo-950 flex items-center gap-2">
-          <i data-lucide="cloud" class="w-5 h-5 text-sky-500"></i>
-          <span>家族雲端房間同步設定</span>
-        </h3>
-        <button onclick="closeModal('room-modal')" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div class="mt-4 space-y-4 text-sm">
-        <p class="text-xs text-slate-600 leading-relaxed bg-washi-100 p-3 rounded-xl border border-washi-200">
-          只要全家人使用相同的<strong>「房間代碼」</strong>（或直接點開您分享的邀請連結），無論各自用手機或電腦，都能即時看到最新的景點與飯店得票！
-        </p>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">輸入現有房間代碼加入</label>
-          <div class="flex gap-2">
-            <input type="text" id="join-room-input" placeholder="例如：CHEN-KANSAI-2026" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 font-mono uppercase text-sm font-bold focus:outline-none focus:border-indigo-900" />
-            <button onclick="joinCustomRoom()" class="px-4 py-2 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white font-bold text-xs shrink-0">
-              進入房間
+        <form onsubmit="handleAdminUnlock(event)" class="space-y-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">請輸入管理員密碼（預設密碼：<span class="font-mono text-indigo-900">8888</span>）</label>
+            <input type="password" id="admin-password-input" required placeholder="輸入管理員密碼..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono font-bold focus:outline-none focus:border-indigo-900" />
+          </div>
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" onclick="closeModal('admin-modal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">取消</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-amber-300 font-bold shadow transition">
+              解鎖管理員權限
             </button>
           </div>
-        </div>
+        </form>
+      </div>
 
-        <div class="pt-2 border-t border-slate-100">
-          <button onclick="createNewPrivateRoom()" class="w-full py-2.5 rounded-xl bg-vermilion-500 hover:bg-vermilion-600 text-white font-bold text-xs shadow transition flex items-center justify-center gap-1.5">
-            <i data-lucide="sparkles" class="w-4 h-4"></i>
-            <span>為我們家建立專屬獨立新房間</span>
+      <!-- Unlocked View -->
+      <div id="admin-unlocked-view" class="hidden mt-4 space-y-4 text-xs">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-emerald-950 flex items-center justify-between">
+          <div>
+            <div class="font-black text-sm">🔓 已取得管理員最高權限</div>
+            <p class="text-emerald-800 mt-0.5">您現在可以刪除單品、重置投票分數與調整系統設定。</p>
+          </div>
+          <button type="button" onclick="lockAdminMode()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold shrink-0">
+            立即鎖定
           </button>
         </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- ================= MODAL 5: CONFIRM ACTION ================= -->
-  <div id="confirm-action-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-washi-200 animate-pop text-center">
-      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-3">
-        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
-      </div>
-      <h3 id="confirm-modal-title" class="text-base font-black text-slate-900">確認執行此操作？</h3>
-      <p id="confirm-modal-desc" class="text-xs text-slate-500 mt-1.5 leading-relaxed">此操作將會即時同步更新目前房間內所有家人的畫面與 Google 試算表。</p>
-      <div class="mt-5 flex gap-2 justify-center">
-        <button onclick="closeModal('confirm-action-modal')" class="flex-1 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">取消</button>
-        <button id="confirm-modal-btn" class="flex-1 py-2 rounded-xl bg-vermilion-500 hover:bg-vermilion-600 text-white font-bold text-xs shadow">確定執行</button>
+        <div class="space-y-2 pt-2 border-t border-slate-100">
+          <div class="font-black text-slate-800">⚡ 快速管理操作</div>
+          <button type="button" onclick="closeModal('admin-modal'); confirmAction('reset_votes');" class="w-full py-2.5 px-3.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-950 border border-indigo-200 font-bold flex items-center justify-between transition">
+            <span class="flex items-center gap-2"><i data-lucide="rotate-ccw" class="w-4 h-4 text-vermilion-600"></i> 一鍵將所有投票分數歸零</span>
+            <span class="text-[11px] text-slate-500">保留景點與飯店</span>
+          </button>
+        </div>
+
+        <form onsubmit="handleChangeAdminPassword(event)" class="space-y-2 pt-3 border-t border-slate-100">
+          <label class="block font-bold text-slate-700">變更管理員密碼（同步至本房間雲端）</label>
+          <div class="flex gap-2">
+            <input type="text" id="new-admin-password-input" required minlength="4" placeholder="輸入新密碼（至少4碼）" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 font-mono font-bold focus:outline-none focus:border-indigo-900" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shrink-0">
+              更新密碼
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
@@ -749,6 +779,121 @@
     </div>
   </div>
 
+  <!-- ================= MODAL 3: MEMBER MANAGEMENT ================= -->
+  <div id="member-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-washi-200 animate-pop">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-lg font-black text-indigo-950">👨‍👩‍👧‍👦 管理家族投票成員</h3>
+        <button onclick="closeModal('member-modal')" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="mt-4 space-y-4">
+        <div id="member-modal-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
+        <form onsubmit="handleAddMember(event)" class="flex gap-2 pt-2 border-t border-slate-100">
+          <input type="text" id="new-member-name" required placeholder="輸入新成員稱呼（如：阿公、姑姑）" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold focus:outline-none focus:border-indigo-900" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-white text-xs font-bold shrink-0">新增成員</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 4: ROOM SWITCHER ================= -->
+  <div id="room-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-washi-200 animate-pop">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-lg font-black text-indigo-950">🔑 切換或建立家族雲端房間</h3>
+        <button onclick="closeModal('room-modal')" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="mt-4 space-y-4 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">輸入指定房間代碼（與家人一致即可同步）：</label>
+          <div class="flex gap-2">
+            <input type="text" id="join-room-input" placeholder="例如：CHEN-KANSAI-2026" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 font-mono font-bold uppercase focus:outline-none focus:border-indigo-900" />
+            <button onclick="joinCustomRoom()" class="px-4 py-2 rounded-xl bg-indigo-950 text-white font-bold">進入房間</button>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+          <span class="text-slate-500">或建立全新的獨立房間：</span>
+          <button onclick="createNewPrivateRoom()" class="px-3.5 py-2 rounded-xl bg-vermilion-500 hover:bg-vermilion-600 text-white font-bold">隨機建立新房間</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 5: CONFIRM DANGEROUS ADMIN ACTION ================= -->
+  <div id="confirm-action-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-washi-200 animate-pop space-y-4">
+      <h3 id="confirm-modal-title" class="text-base font-black text-indigo-950">確定執行操作？</h3>
+      <p id="confirm-modal-desc" class="text-xs text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('confirm-action-modal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">取消</button>
+        <button id="confirm-modal-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow">確定執行</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 8: EXPORT FINAL VOTING RESULTS ================= -->
+  <div id="export-results-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-washi-200 animate-pop my-8 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-lg font-black text-indigo-950 flex items-center gap-2">
+          <i data-lucide="file-spreadsheet" class="w-5 h-5 text-sky-700"></i>
+          <span>匯出最終家族投票結果報表</span>
+        </h3>
+        <button onclick="closeModal('export-results-modal')" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Export Scope Filter -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-washi-50 p-3 rounded-2xl border border-washi-200 text-xs">
+        <span class="font-bold text-slate-700">📋 匯出範圍篩選：</span>
+        <div class="flex flex-wrap gap-1.5">
+          <label class="cursor-pointer">
+            <input type="radio" name="export-scope" value="all" checked onchange="refreshExportPreview()" class="peer sr-only" />
+            <span class="px-3 py-1 rounded-xl border border-slate-300 bg-white peer-checked:bg-indigo-950 peer-checked:text-white peer-checked:border-indigo-950 font-bold inline-block transition">全部提案（依總分排序）</span>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="export-scope" value="positive" onchange="refreshExportPreview()" class="peer sr-only" />
+            <span class="px-3 py-1 rounded-xl border border-slate-300 bg-white peer-checked:bg-amber-500 peer-checked:text-indigo-950 peer-checked:border-amber-500 font-bold inline-block transition">僅高分入選（總分 &gt; 0 或已定案）</span>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="export-scope" value="selected" onchange="refreshExportPreview()" class="peer sr-only" />
+            <span class="px-3 py-1 rounded-xl border border-slate-300 bg-white peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 font-bold inline-block transition">僅「✅ 已定案」清單</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Preview Box for LINE / Text Report -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-black text-slate-700">💬 家族 LINE 群組戰報預覽（可直接複製貼上）：</span>
+          <span id="export-summary-count" class="text-slate-500 font-bold">共 0 筆</span>
+        </div>
+        <textarea id="export-line-preview" rows="10" readonly class="w-full rounded-2xl border border-slate-300 bg-slate-50 p-3.5 text-xs font-mono leading-relaxed text-slate-800 focus:outline-none"></textarea>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-slate-100">
+        <button type="button" onclick="copyLineSummaryReport()" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs shadow transition flex items-center justify-center gap-1.5">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>一鍵複製 LINE 戰報</span>
+        </button>
+        <button type="button" onclick="downloadCsvReport()" class="py-2.5 px-4 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-amber-300 font-black text-xs shadow transition flex items-center justify-center gap-1.5">
+          <i data-lucide="file-down" class="w-4 h-4"></i>
+          <span>下載 Excel (.csv) 明細</span>
+        </button>
+        <button type="button" onclick="downloadTxtReport()" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs shadow transition flex items-center justify-center gap-1.5">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>下載純文字報告 (.txt)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -761,6 +906,7 @@
     let cloudProvider = 'none'; // 'gas' | 'none'
     let gasPollTimer = null;
     let activeGasUrl = (localStorage.getItem('kansai_gas_url') || DEFAULT_GOOGLE_APPS_SCRIPT_URL || '').trim();
+    let isAdminUnlocked = sessionStorage.getItem('kansai_admin_unlocked') === '1';
 
     // --- 2. Subtypes, Statuses & Curated Initial Data ---
     const SPOT_SUBTYPES = [
@@ -1319,6 +1465,7 @@
       activeTab: 'spots', // 'spots' | 'stays' | 'analytics'
       regionFilter: 'ALL',
       exchangeRate: 0.22,
+      adminPassword: localStorage.getItem('kansai_admin_pwd') || '8888',
       members: [...DEFAULT_MEMBERS],
       currentMemberId: localStorage.getItem('kansai_spot_member') || 'm_dad',
       proposals: []
@@ -1326,6 +1473,101 @@
 
     document.getElementById('current-room-display').textContent = appState.roomCode;
     let pendingConfirmAction = null;
+
+    // --- Admin Permission Helpers ---
+    function requireAdminPermission(actionLabel = '執行此管理操作') {
+      if (isAdminUnlocked) return true;
+      showToast(`🔒 「${actionLabel}」需要管理員權限，請先輸入密碼解鎖！`, 'error');
+      openAdminModal();
+      return false;
+    }
+
+    function updateAdminUIState() {
+      const btn = document.getElementById('admin-mode-btn');
+      const btnText = document.getElementById('admin-mode-btn-text');
+      const analyticsBadge = document.getElementById('analytics-admin-badge');
+      const rateInput = document.getElementById('exchange-rate-input');
+
+      if (btn && btnText) {
+        if (isAdminUnlocked) {
+          btn.className = 'px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 border border-amber-300 text-indigo-950 text-xs sm:text-sm font-black transition flex items-center gap-1.5 shadow';
+          btnText.textContent = '管理員已解鎖';
+        } else {
+          btn.className = 'px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow';
+          btnText.textContent = '管理員鎖定';
+        }
+      }
+
+      if (analyticsBadge) {
+        if (isAdminUnlocked) {
+          analyticsBadge.className = 'text-[11px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+          analyticsBadge.textContent = '🔓 已取得管理員權限';
+        } else {
+          analyticsBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900';
+          analyticsBadge.textContent = '🔒 需管理員解鎖';
+        }
+      }
+
+      if (rateInput) {
+        rateInput.disabled = !isAdminUnlocked;
+        rateInput.title = isAdminUnlocked ? '可調整匯率' : '需先解鎖管理員權限才能修改匯率';
+      }
+    }
+
+    window.openAdminModal = function() {
+      const lockedView = document.getElementById('admin-locked-view');
+      const unlockedView = document.getElementById('admin-unlocked-view');
+      if (isAdminUnlocked) {
+        lockedView.classList.add('hidden');
+        unlockedView.classList.remove('hidden');
+        document.getElementById('new-admin-password-input').value = '';
+      } else {
+        unlockedView.classList.add('hidden');
+        lockedView.classList.remove('hidden');
+        document.getElementById('admin-password-input').value = '';
+      }
+      openModal('admin-modal');
+      if (window.lucide) window.lucide.createIcons();
+    };
+
+    window.handleAdminUnlock = function(e) {
+      e.preventDefault();
+      const inputPwd = document.getElementById('admin-password-input').value.trim();
+      const validPwd = String(appState.adminPassword || '8888');
+      if (inputPwd === validPwd) {
+        isAdminUnlocked = true;
+        sessionStorage.setItem('kansai_admin_unlocked', '1');
+        closeModal('admin-modal');
+        renderAll();
+        showToast('🔓 管理員權限已解鎖！您現在可執行刪除、歸零與系統設定。', 'success');
+      } else {
+        showToast('❌ 管理員密碼錯誤（預設為 8888）', 'error');
+      }
+    };
+
+    window.lockAdminMode = function() {
+      isAdminUnlocked = false;
+      sessionStorage.removeItem('kansai_admin_unlocked');
+      closeModal('admin-modal');
+      renderAll();
+      showToast('🔒 已切換回一般家人保護模式', 'info');
+    };
+
+    window.handleChangeAdminPassword = async function(e) {
+      e.preventDefault();
+      const newPwd = document.getElementById('new-admin-password-input').value.trim();
+      if (newPwd.length < 4) {
+        showToast('新密碼至少需要 4 個字元！', 'error');
+        return;
+      }
+      appState.adminPassword = newPwd;
+      localStorage.setItem('kansai_admin_pwd', newPwd);
+      closeModal('admin-modal');
+      showToast('已更新管理員密碼！', 'success');
+      if (cloudProvider === 'gas') {
+        await pushFullStateToGas();
+      }
+    };
 
     // --- 4. Google Drive (Apps Script) Sync Engine ---
     async function initCloudSync() {
@@ -1391,6 +1633,10 @@
           if (typeof json.exchangeRate === 'number') {
             appState.exchangeRate = json.exchangeRate;
           }
+          if (typeof json.adminPassword === 'string' && json.adminPassword.trim()) {
+            appState.adminPassword = json.adminPassword.trim();
+            localStorage.setItem('kansai_admin_pwd', appState.adminPassword);
+          }
           updateCloudStatus('live', '🟢 Google 雲端同步中');
           renderAll();
           return true;
@@ -1418,7 +1664,8 @@
           data: {
             proposals: appState.proposals,
             members: appState.members,
-            exchangeRate: appState.exchangeRate
+            exchangeRate: appState.exchangeRate,
+            adminPassword: appState.adminPassword
           }
         };
         await fetch(activeGasUrl, {
@@ -1438,6 +1685,7 @@
     }
 
     window.openCloudSettingsModal = function() {
+      if (!requireAdminPermission('開啟 Google 雲端資料庫設定')) return;
       document.getElementById('gas-url-input').value = activeGasUrl || DEFAULT_GOOGLE_APPS_SCRIPT_URL;
       openModal('cloud-settings-modal');
     };
@@ -1634,6 +1882,7 @@
 
     // --- 7. Main Rendering Pipeline ---
     function renderAll() {
+      updateAdminUIState();
       renderMemberPills();
       renderKPIs();
 
@@ -1670,11 +1919,19 @@
     function renderKPIs() {
       const spots = appState.proposals.filter(p => p.category !== 'stay');
       const stays = appState.proposals.filter(p => p.category === 'stay');
+      const selectedCount = appState.proposals.filter(p => p.status === 'selected').length;
+      const osakaCount = appState.proposals.filter(p => p.region === '大阪').length;
+      const kyotoCount = appState.proposals.filter(p => p.region === '京都').length;
+      const kobeCount = appState.proposals.filter(p => p.region === '神戶').length;
 
       document.getElementById('kpi-total-proposals').textContent = appState.proposals.length;
+      document.getElementById('kpi-selected-summary').textContent = `已定案 ${selectedCount}`;
       document.getElementById('kpi-category-breakdown').innerHTML = `
-        <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-semibold">🎡 景點/美食 ${spots.length} 件</span>
-        <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-800 font-semibold">🏨 飯店/民宿 ${stays.length} 間</span>
+        <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-bold">🎡 景點/美食 ${spots.length} 件</span>
+        <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-800 font-bold">🏨 飯店/民宿 ${stays.length} 間</span>
+      `;
+      document.getElementById('kpi-city-breakdown').innerHTML = `
+        <span>📍 城市分佈：大阪 ${osakaCount}・京都 ${kyotoCount}・神戶 ${kobeCount}</span>
       `;
 
       let totalVoteActions = 0;
@@ -1684,8 +1941,12 @@
       document.getElementById('kpi-total-votes').textContent = totalVoteActions;
       document.getElementById('kpi-members-count').textContent = `共 ${appState.members.length} 位家族成員`;
       const maxPossibleVotes = appState.proposals.length * appState.members.length;
-      const rate = maxPossibleVotes > 0 ? Math.round((totalVoteActions / maxPossibleVotes) * 100) : 0;
+      const rate = maxPossibleVotes > 0 ? Math.min(100, Math.round((totalVoteActions / maxPossibleVotes) * 100)) : 0;
       document.getElementById('kpi-participation-rate').textContent = `${rate}% 表態率`;
+      const barEl = document.getElementById('kpi-participation-bar');
+      if (barEl) barEl.style.width = `${rate}%`;
+      const voterLabelEl = document.getElementById('kpi-current-voter-label');
+      if (voterLabelEl) voterLabelEl.textContent = `操作：${getMemberById(appState.currentMemberId).name}`;
 
       const sortedSpots = [...spots].sort((a, b) => calculateProposalScore(b) - calculateProposalScore(a));
       if (sortedSpots.length > 0) {
@@ -1850,6 +2111,21 @@
               <div>
                 <h3 class="text-base sm:text-lg font-black text-slate-900 leading-snug">
                   ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="hover:text-vermilion-600 underline decoration-washi-200 underline-offset-4 inline-flex items-center gap-1">${escapeHtml(item.name)} <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i></a>` : escapeHtml(item.name)}
+                </h3>
+                <p class="text-[11px] text-slate-400 mt-0.5 flex items-center gap-1.5">
+                  <span>提案人：<strong class="text-slate-600">${escapeHtml(author.name)}</strong></span>
+                </p>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="openEditProposalModal('${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-900 hover:bg-slate-100 transition" title="編輯單品">
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button onclick="deleteProposal('${item.id}')" class="p-1.5 rounded-lg ${isAdminUnlocked ? 'text-slate-400 hover:text-rose-600 hover:bg-rose-50' : 'text-slate-300 hover:text-amber-600 hover:bg-amber-50'} transition" title="${isAdminUnlocked ? '刪除單品' : '需管理員權限才能刪除'}">
+                  <i data-lucide="${isAdminUnlocked ? 'trash-2' : 'lock'}" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
             <!-- Optional Image & Instant Google Map Toggle -->
             ${item.imageUrl ? `
               <div class="rounded-2xl overflow-hidden h-40 bg-slate-100 border border-washi-200 relative group">
@@ -2286,6 +2562,10 @@
     };
 
     window.updateCloudExchangeRate = async function() {
+      if (!requireAdminPermission('修改日幣匯率')) {
+        document.getElementById('exchange-rate-input').value = appState.exchangeRate;
+        return;
+      }
       const val = parseFloat(document.getElementById('exchange-rate-input').value);
       if (isNaN(val) || val <= 0) return;
       appState.exchangeRate = val;
@@ -2317,6 +2597,7 @@
     };
 
     window.cycleStatus = async function(proposalId) {
+      if (!requireAdminPermission('切換單品決策定案狀態')) return;
       const item = appState.proposals.find(p => p.id === proposalId);
       if (!item) return;
 
@@ -2358,6 +2639,7 @@
     };
 
     window.deleteProposal = async function(proposalId) {
+      if (!requireAdminPermission('刪除景點或飯店單品')) return;
       const item = appState.proposals.find(p => p.id === proposalId);
       if (!item) return;
 
@@ -2718,6 +3000,7 @@
     };
 
     window.removeFamilyMember = async function(memberId) {
+      if (!requireAdminPermission('移除家族投票成員')) return;
       if (appState.members.length <= 1) return;
       appState.members = appState.members.filter(m => m.id !== memberId);
       if (appState.currentMemberId === memberId) {
@@ -2775,10 +3058,16 @@
     };
 
     window.confirmAction = function(type) {
+      if (!requireAdminPermission(type === 'reset_votes' ? '一鍵將投票分數歸零' : type === 'seed' ? '重新載入精選範本' : '清空房間所有提案')) {
+        return;
+      }
       pendingConfirmAction = type;
       const titleEl = document.getElementById('confirm-modal-title');
       const descEl = document.getElementById('confirm-modal-desc');
-      if (type === 'seed') {
+      if (type === 'reset_votes') {
+        titleEl.textContent = '確定一鍵將所有投票分數歸零？';
+        descEl.textContent = '將會保留目前所有的景點與飯店清單，僅清空所有家族成員的投票紀錄，讓大家重新開始投票（並同步至 Google 試算表）。';
+      } else if (type === 'seed') {
         titleEl.textContent = '重新載入京阪神精選範本？';
         descEl.textContent = '將會把目前房間還原為內建的 21 個京阪神熱門景點與 6 間精選飯店/民宿清單，並同步至 Google 試算表。';
       } else {
@@ -2792,17 +3081,234 @@
       const action = pendingConfirmAction;
       closeModal('confirm-action-modal');
       if (!action) return;
+      if (!requireAdminPermission('執行高權限管理操作')) return;
 
-      appState.proposals = action === 'seed' ? JSON.parse(JSON.stringify(INITIAL_PROPOSALS)) : [];
+      if (action === 'reset_votes') {
+        appState.proposals.forEach(p => {
+          p.votes = {};
+        });
+      } else {
+        appState.proposals = action === 'seed' ? JSON.parse(JSON.stringify(INITIAL_PROPOSALS)) : [];
+      }
       renderAll();
 
       if (cloudProvider === 'gas') {
         await pushFullStateToGas();
-        showToast(action === 'seed' ? '已重新載入精選範本並同步至 Google 雲端！' : '已清空房間所有提案並同步至 Google 雲端！', 'success');
+        const msg = action === 'reset_votes'
+          ? '🔄 已將所有單品投票分數歸零並同步至 Google 雲端！'
+          : action === 'seed'
+          ? '已重新載入精選範本並同步至 Google 雲端！'
+          : '已清空房間所有提案並同步至 Google 雲端！';
+        showToast(msg, 'success');
       } else {
-        showToast(action === 'seed' ? '已重新載入精選範本！' : '已清空目前房間所有提案！', 'info');
+        const msg = action === 'reset_votes'
+          ? '🔄 已將所有單品投票分數歸零！'
+          : action === 'seed'
+          ? '已重新載入精選範本！'
+          : '已清空目前房間所有提案！';
+        showToast(msg, 'info');
       }
     });
+
+    // --- 10.5 Export Final Voting Results ---
+    function getFilteredExportItems() {
+      const scopeEl = document.querySelector('input[name="export-scope"]:checked');
+      const scope = scopeEl ? scopeEl.value : 'all';
+
+      let list = [...appState.proposals];
+      if (scope === 'positive') {
+        list = list.filter(p => calculateProposalScore(p) > 0 || p.status === 'selected');
+      } else if (scope === 'selected') {
+        list = list.filter(p => p.status === 'selected');
+      }
+      return list.sort((a, b) => calculateProposalScore(b) - calculateProposalScore(a));
+    }
+
+    function buildLineSummaryText() {
+      const items = getFilteredExportItems();
+      const spots = items.filter(p => p.category !== 'stay');
+      const stays = items.filter(p => p.category === 'stay');
+      const nowStr = new Date().toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' });
+
+      const formatVoteText = (v) => {
+        if (v === 'super') return '🔥超推';
+        if (v === 'like') return '❤️喜歡';
+        if (v === 'neutral') return '🤔還好';
+        if (v === 'pass') return '❌Pass';
+        return '⚪未投';
+      };
+
+      const lines = [
+        `🇯🇵【京阪神家族旅遊｜最終投票決策戰報】`,
+        `📅 匯出日期：${nowStr}｜房間代碼：${appState.roomCode}`,
+        `👨‍👩‍👧‍👦 參與成員：${appState.members.map(m => m.name).join('、')}（共 ${appState.members.length} 人）`,
+        `💱 計算匯率：1 JPY = ${appState.exchangeRate} TWD`,
+        `====================================`,
+        ``,
+        `🎡【景點與美食投票排行】（共 ${spots.length} 件）`
+      ];
+
+      if (spots.length === 0) {
+        lines.push(`（此篩選條件下無景點項目）`);
+      } else {
+        spots.forEach((s, i) => {
+          const sc = calculateProposalScore(s);
+          const statusTag = s.status === 'selected' ? '✅必去' : s.status === 'backup' ? '⏳備案' : '🗳️投票中';
+          const costStr = s.priceJpy > 0 ? `¥${Number(s.priceJpy).toLocaleString()} (${formatTwd(s.priceJpy)})` : '免費';
+          const voterDetail = appState.members.map(m => `${m.name}:${formatVoteText(s.votes?.[m.id])}`).join(' / ');
+          lines.push(`${i + 1}. [${s.region}][${statusTag}] ${s.name}`);
+          lines.push(`   🏆 總分：${sc > 0 ? '+' + sc : sc} 分｜💰 預估：${costStr}｜⏱️ ${s.duration || '約2小時'}`);
+          lines.push(`   👥 表態：${voterDetail}`);
+        });
+      }
+
+      lines.push(``);
+      lines.push(`🏨【飯店與包棟民宿 PK 排行】（共 ${stays.length} 間）`);
+
+      if (stays.length === 0) {
+        lines.push(`（此篩選條件下無住宿項目）`);
+      } else {
+        stays.forEach((s, i) => {
+          const sc = calculateProposalScore(s);
+          const statusTag = s.status === 'selected' ? '✅確定下訂' : s.status === 'backup' ? '⏳候補' : '🗳️PK中';
+          const costStr = `¥${Number(s.priceJpy).toLocaleString()} (${formatTwd(s.priceJpy)}/人/晚)`;
+          const voterDetail = appState.members.map(m => `${m.name}:${formatVoteText(s.votes?.[m.id])}`).join(' / ');
+          lines.push(`${i + 1}. [${s.region}][${statusTag}] ${s.name}`);
+          lines.push(`   🏆 總分：${sc > 0 ? '+' + sc : sc} 分｜💰 每晚人均：${costStr}`);
+          lines.push(`   🚃 交通：${s.stationInfo || '車站步行可達'}｜🛏️ ${s.roomSpec || ''}`);
+          lines.push(`   👥 表態：${voterDetail}`);
+        });
+      }
+
+      lines.push(``);
+      lines.push(`====================================`);
+      lines.push(`🔗 戰情室即時連結：${window.location.href.split('?')[0]}?room=${encodeURIComponent(appState.roomCode)}`);
+
+      return lines.join('\n');
+    }
+
+    window.openExportResultsModal = function() {
+      refreshExportPreview();
+      openModal('export-results-modal');
+      if (window.lucide) window.lucide.createIcons();
+    };
+
+    window.refreshExportPreview = function() {
+      const items = getFilteredExportItems();
+      const countEl = document.getElementById('export-summary-count');
+      const previewEl = document.getElementById('export-line-preview');
+      if (countEl) countEl.textContent = `共 ${items.length} 筆提案`;
+      if (previewEl) previewEl.value = buildLineSummaryText();
+    };
+
+    window.copyLineSummaryReport = function() {
+      const textarea = document.getElementById('export-line-preview');
+      if (!textarea) return;
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      showToast('📋 已複製完整 LINE 投票戰報，快貼到家族群組吧！', 'success');
+    };
+
+    window.downloadCsvReport = function() {
+      const items = getFilteredExportItems();
+      const escapeCsv = (val) => {
+        const str = String(val === undefined || val === null ? '' : val);
+        return `"${str.replace(/"/g, '""')}"`;
+      };
+
+      const voteLabel = (v) => {
+        if (v === 'super') return '超推 (+2)';
+        if (v === 'like') return '喜歡 (+1)';
+        if (v === 'neutral') return '還好 (0)';
+        if (v === 'pass') return 'Pass (-1)';
+        return '未投票';
+      };
+
+      const statusLabel = (cat, st) => {
+        if (cat === 'stay') {
+          return st === 'selected' ? '確定下訂首選' : st === 'backup' ? '候補備案住宿' : '住宿PK投票中';
+        }
+        return st === 'selected' ? '納入必去清單' : st === 'backup' ? '順路備案景點' : '景點投票評估中';
+      };
+
+      const headers = [
+        '排名',
+        '性質分類',
+        '城市',
+        '單品名稱',
+        '類型標籤',
+        '目前決策狀態',
+        '家族總分',
+        '預估費用(JPY)',
+        '預估費用(TWD)',
+        '交通便利度(1-5)',
+        '停留時間/車站距離',
+        '友善度/房型特色',
+        ...appState.members.map(m => `成員投票_${m.name}`),
+        '推薦亮點',
+        '留意事項',
+        '家族留言紀錄',
+        '參考連結'
+      ];
+
+      const rows = items.map((item, idx) => {
+        const isStay = item.category === 'stay';
+        const score = calculateProposalScore(item);
+        const twd = Math.round((Number(item.priceJpy) || 0) * appState.exchangeRate);
+        const commentsText = (item.comments || [])
+          .map(c => `${getMemberById(c.memberId).name}: ${c.text}`)
+          .join(' | ');
+
+        return [
+          idx + 1,
+          isStay ? '飯店/民宿' : '景點/美食',
+          item.region,
+          item.name,
+          item.subtype,
+          statusLabel(item.category, item.status),
+          score,
+          Number(item.priceJpy) || 0,
+          twd,
+          item.transitScore || 4,
+          isStay ? (item.stationInfo || '') : (item.duration || ''),
+          isStay ? (item.roomSpec || '') : (item.familyLevel || ''),
+          ...appState.members.map(m => voteLabel(item.votes?.[m.id])),
+          item.pros || '',
+          item.cons || '',
+          commentsText,
+          item.url || ''
+        ].map(escapeCsv).join(',');
+      });
+
+      const csvContent = '\uFEFF' + [headers.map(escapeCsv).join(','), ...rows].join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const dateTag = new Date().toISOString().slice(0, 10);
+      link.href = url;
+      link.download = `京阪神家族旅遊_最終投票結果_${appState.roomCode}_${dateTag}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('📊 已下載 Excel (.csv) 投票結果明細表！', 'success');
+    };
+
+    window.downloadTxtReport = function() {
+      const text = buildLineSummaryText();
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const dateTag = new Date().toISOString().slice(0, 10);
+      link.href = url;
+      link.download = `京阪神家族旅遊_投票戰報_${appState.roomCode}_${dateTag}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('📄 已下載純文字投票結果報告！', 'success');
+    };
 
     // --- 11. Toast Helper ---
     function showToast(message, type = 'info') {
