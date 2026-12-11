@@ -438,7 +438,13 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="sm:col-span-2">
             <label id="label-prop-name" class="block text-xs font-bold text-slate-700 mb-1">景點 / 店家名稱 *</label>
-            <input type="text" id="prop-name" required placeholder="例如：日本環球影城 USJ、清水寺、叙叙苑燒肉..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold focus:outline-none focus:border-indigo-900" />
+            <div class="flex gap-1.5">
+              <input type="text" id="prop-name" required placeholder="例如：日本環球影城 USJ、清水寺、叙叙苑燒肉..." class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold focus:outline-none focus:border-indigo-900" />
+              <button type="button" id="ai-autofill-btn" onclick="aiAutoFillProposal()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-indigo-900 to-purple-800 hover:from-indigo-800 hover:to-purple-700 text-amber-200 text-xs font-black shadow-sm transition flex items-center gap-1 shrink-0" title="輸入名稱後，讓 Gemini AI 自動補齊票價、亮點與注意事項">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>AI 一鍵帶入</span>
+              </button>
+            </div>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">所在城市 *</label>
@@ -531,8 +537,25 @@
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">實景照片網址（選填，留白則顯示主題插圖）</label>
-          <input type="url" id="prop-image" placeholder="https://..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs focus:outline-none focus:border-indigo-900" />
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-bold text-slate-700">實景照片網址 / AI 專屬封面圖與即時地圖預覽</label>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="previewFormMap()" class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 text-[11px] font-bold transition flex items-center gap-1">
+                <i data-lucide="map-pin" class="w-3 h-3"></i>
+                <span>預覽即時地圖</span>
+              </button>
+              <button type="button" id="ai-gen-cover-btn" onclick="aiGenerateCoverImage()" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-[11px] font-bold transition flex items-center gap-1">
+                <i data-lucide="wand-2" class="w-3 h-3"></i>
+                <span>AI 產生封面圖</span>
+              </button>
+            </div>
+          </div>
+          <input type="text" id="prop-image" oninput="updateFormMediaPreview()" placeholder="貼上圖片網址，或點擊右上方「AI 產生封面圖」自動生成..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs focus:outline-none focus:border-indigo-900" />
+          <!-- Instant Cover & Map Preview Box -->
+          <div id="form-media-preview-box" class="hidden mt-2 rounded-2xl overflow-hidden border border-washi-200 bg-washi-50">
+            <img id="form-cover-preview-img" src="" alt="封面預覽" class="hidden w-full h-36 object-cover" />
+            <iframe id="form-map-preview-iframe" src="" class="hidden w-full h-44 border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
         </div>
 
         <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
@@ -1827,31 +1850,31 @@
               <div>
                 <h3 class="text-base sm:text-lg font-black text-slate-900 leading-snug">
                   ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener" class="hover:text-vermilion-600 underline decoration-washi-200 underline-offset-4 inline-flex items-center gap-1">${escapeHtml(item.name)} <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i></a>` : escapeHtml(item.name)}
-                </h3>
-                <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-500">
-                  <span>提案人：<strong class="text-slate-700">${escapeHtml(author.name)}</strong></span>
-                  <span>•</span>
-                  <span>🔥${counts.super} ❤️${counts.like} 🤔${counts.neutral} ❌${counts.pass}</span>
-                </div>
-              </div>
-
-              <!-- Edit / Delete Controls -->
-              <div class="flex items-center gap-1 shrink-0">
-                <button onclick="openEditProposalModal('${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-900 hover:bg-slate-100 transition" title="編輯單品資訊">
-                  <i data-lucide="pencil" class="w-4 h-4"></i>
-                </button>
-                <button onclick="deleteProposal('${item.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="刪除此單品">
-                  <i data-lucide="trash-2" class="w-4 h-4"></i>
-                </button>
-              </div>
-            </div>
-
-            <!-- Optional Image -->
+            <!-- Optional Image & Instant Google Map Toggle -->
             ${item.imageUrl ? `
-              <div class="rounded-2xl overflow-hidden h-40 bg-slate-100 border border-washi-200">
+              <div class="rounded-2xl overflow-hidden h-40 bg-slate-100 border border-washi-200 relative group">
                 <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.name)}" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover" />
               </div>
             ` : ''}
+
+            <!-- Collapsible Instant Google Map Embed -->
+            <div class="flex items-center justify-between bg-washi-50 px-3 py-1.5 rounded-xl border border-washi-200/80 text-xs">
+              <span class="text-slate-600 font-semibold flex items-center gap-1.5 truncate">
+                <i data-lucide="map" class="w-3.5 h-3.5 text-sky-600 shrink-0"></i>
+                <span>位置：${escapeHtml(item.region)}・${escapeHtml(item.name.replace(/^【推薦】/, ''))}</span>
+              </span>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="toggleCardMap('${item.id}')" class="text-sky-700 hover:text-sky-900 font-bold underline underline-offset-2">
+                  展開即時地圖
+                </button>
+                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.region + ' ' + item.name.replace(/^【推薦】/, ''))}" target="_blank" rel="noopener" class="text-slate-500 hover:text-indigo-950 font-bold">
+                  開新視窗 ↗
+                </a>
+              </div>
+            </div>
+            <div id="card-map-box-${item.id}" class="hidden rounded-2xl overflow-hidden border border-sky-200 shadow-inner bg-slate-100">
+              <iframe id="card-map-iframe-${item.id}" src="" class="w-full h-48 border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
 
             <!-- Category-Specific Metrics -->
             ${specMetricsHtml}
@@ -2013,6 +2036,247 @@
     }
 
     // --- 9. Interactive User Actions ---
+    window.toggleCardMap = function(proposalId) {
+      const item = appState.proposals.find(p => p.id === proposalId);
+      const box = document.getElementById(`card-map-box-${proposalId}`);
+      const iframe = document.getElementById(`card-map-iframe-${proposalId}`);
+      if (!item || !box || !iframe) return;
+
+      const isHidden = box.classList.contains('hidden');
+      if (isHidden) {
+        const cleanName = item.name.replace(/^【推薦】/, '').trim();
+        const query = encodeURIComponent(`日本 ${item.region} ${cleanName}`);
+        if (!iframe.src || iframe.src === window.location.href) {
+          iframe.src = `https://maps.google.com/maps?q=${query}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+        }
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    };
+
+    window.previewFormMap = function() {
+      const name = document.getElementById('prop-name').value.trim();
+      const region = document.getElementById('prop-region').value;
+      if (!name) {
+        showToast('請先輸入景點或飯店名稱，再預覽即時地圖！', 'error');
+        return;
+      }
+      const box = document.getElementById('form-media-preview-box');
+      const iframe = document.getElementById('form-map-preview-iframe');
+      const query = encodeURIComponent(`日本 ${region} ${name}`);
+      iframe.src = `https://maps.google.com/maps?q=${query}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      iframe.classList.remove('hidden');
+      box.classList.remove('hidden');
+    };
+
+    window.updateFormMediaPreview = function() {
+      const url = document.getElementById('prop-image').value.trim();
+      const box = document.getElementById('form-media-preview-box');
+      const img = document.getElementById('form-cover-preview-img');
+      if (url) {
+        img.src = url;
+        img.classList.remove('hidden');
+        box.classList.remove('hidden');
+      } else {
+        img.classList.add('hidden');
+        if (document.getElementById('form-map-preview-iframe').classList.contains('hidden')) {
+          box.classList.add('hidden');
+        }
+      }
+    };
+
+    // Gemini AI Smart Auto-Fill (with exponential backoff & smart fallback)
+    window.aiAutoFillProposal = async function() {
+      const nameInput = document.getElementById('prop-name');
+      const rawName = nameInput.value.trim();
+      if (!rawName) {
+        showToast('請先輸入想查詢的京阪神景點、美食或飯店名稱！', 'error');
+        nameInput.focus();
+        return;
+      }
+
+      const btn = document.getElementById('ai-autofill-btn');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-spin inline-block">⏳</span><span>AI 分析中...</span>`;
+
+      const category = document.querySelector('input[name="prop-category"]:checked').value;
+      const isStay = category === 'stay';
+      const region = document.getElementById('prop-region').value;
+
+      const prompt = `你是專業的日本京阪神家族旅遊顧問。請針對「${region} - ${rawName}」（類別：${isStay ? '飯店/民宿' : '景點/美食/體驗'}），回傳繁體中文 JSON 評估資訊：
+      - region: "大阪"、"京都" 或 "神戶"
+      - subtype: 必須從 ${JSON.stringify(isStay ? STAY_SUBTYPES : SPOT_SUBTYPES)} 中選一個最適合的
+      - priceJpy: 預估每人單次費用或每晚人均房價（純數字整數，免費填 0）
+      - duration: 建議停留時間（僅景點需要，如 "約 2~3 小時"）
+      - familyLevel: 必須從 ["全齡超輕鬆", "適度步行", "需爬坡/階梯", "排隊體力活"] 選一個（僅景點需要）
+      - stationInfo: 最近車站與步行時間（僅住宿需要，如 "難波站步行 3 分鐘"）
+      - roomSpec: 房型與特色配置（僅住宿需要，如 "雙床房・含大浴場"）
+      - transitScore: 1 到 5 的整數
+      - pros: 推薦亮點與適合家族旅遊的理由（50字內）
+      - cons: 需注意缺點或排隊/坡道提醒（40字內）
+      - url: 官方網站或相關介紹網址`;
+
+      try {
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const payload = {
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                region: { type: "STRING" },
+                subtype: { type: "STRING" },
+                priceJpy: { type: "NUMBER" },
+                duration: { type: "STRING" },
+                familyLevel: { type: "STRING" },
+                stationInfo: { type: "STRING" },
+                roomSpec: { type: "STRING" },
+                transitScore: { type: "NUMBER" },
+                pros: { type: "STRING" },
+                cons: { type: "STRING" },
+                url: { type: "STRING" }
+              }
+            }
+          }
+        };
+
+        let resultJson = null;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const resp = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (text) {
+              resultJson = JSON.parse(text);
+              break;
+            }
+          }
+          await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+        }
+
+        if (!resultJson) {
+          throw new Error('AI API unavailable');
+        }
+
+        if (['大阪', '京都', '神戶'].includes(resultJson.region)) {
+          document.getElementById('prop-region').value = resultJson.region;
+        }
+        const subtypeSelect = document.getElementById('prop-subtype');
+        if (Array.from(subtypeSelect.options).some(o => o.value === resultJson.subtype)) {
+          subtypeSelect.value = resultJson.subtype;
+        }
+        if (isStay) {
+          document.getElementById('stay-price-jpy').value = resultJson.priceJpy || 8500;
+          if (resultJson.stationInfo) document.getElementById('stay-station').value = resultJson.stationInfo;
+          if (resultJson.roomSpec) document.getElementById('stay-room-spec').value = resultJson.roomSpec;
+        } else {
+          document.getElementById('spot-price-jpy').value = resultJson.priceJpy || 0;
+          if (resultJson.duration) document.getElementById('spot-duration').value = resultJson.duration;
+          const famSel = document.getElementById('spot-family-level');
+          if (Array.from(famSel.options).some(o => o.value === resultJson.familyLevel)) {
+            famSel.value = resultJson.familyLevel;
+          }
+        }
+        if (resultJson.transitScore) {
+          document.getElementById('prop-transit-score').value = Math.min(5, Math.max(2, Math.round(resultJson.transitScore)));
+        }
+        if (resultJson.pros) document.getElementById('prop-pros').value = resultJson.pros;
+        if (resultJson.cons) document.getElementById('prop-cons').value = resultJson.cons;
+        if (resultJson.url) document.getElementById('prop-url').value = resultJson.url;
+
+        updateFormPricePreviews();
+        previewFormMap();
+        showToast(`✨ Gemini AI 已自動補齊「${rawName}」資訊與即時地圖！`, 'success');
+      } catch (err) {
+        // Smart offline heuristic fallback for GitHub Pages when API key is empty
+        const lower = rawName.toLowerCase();
+        if (lower.includes('京都') || lower.includes('清水') || lower.includes('嵐山') || lower.includes('金閣') || lower.includes('宇治') || lower.includes('伏見')) {
+          document.getElementById('prop-region').value = '京都';
+        } else if (lower.includes('神戶') || lower.includes('有馬') || lower.includes('北野')) {
+          document.getElementById('prop-region').value = '神戶';
+        }
+        if (isStay) {
+          document.getElementById('stay-price-jpy').value = 9000;
+          document.getElementById('stay-station').value = '地鐵/JR 車站步行 5 分鐘內';
+          document.getElementById('stay-room-spec').value = '雙床房 / 家庭連通房';
+        } else {
+          document.getElementById('spot-price-jpy').value = (lower.includes('神社') || lower.includes('市場') || lower.includes('商店街')) ? 0 : 1500;
+          document.getElementById('spot-duration').value = '約 2~3 小時';
+        }
+        document.getElementById('prop-pros').value = `${rawName}為京阪神高人氣必訪選擇，周邊交通與餐飲機能完善，適合全家人同遊。`;
+        document.getElementById('prop-cons').value = '熱門時段人潮較多，建議提前規劃動線或預約。';
+        document.getElementById('prop-url').value = `https://www.google.com/search?q=${encodeURIComponent(document.getElementById('prop-region').value + ' ' + rawName)}`;
+        updateFormPricePreviews();
+        previewFormMap();
+        showToast(`已為「${rawName}」智慧帶入預估資訊與即時地圖！`, 'info');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+        if (window.lucide) window.lucide.createIcons();
+      }
+    };
+
+    // Gemini AI Cover Image Generator
+    window.aiGenerateCoverImage = async function() {
+      const name = document.getElementById('prop-name').value.trim();
+      const region = document.getElementById('prop-region').value;
+      if (!name) {
+        showToast('請先輸入景點或飯店名稱，再產生封面圖！', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('ai-gen-cover-btn');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-spin inline-block">🎨</span><span>繪製中...</span>`;
+
+      try {
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent?key=${apiKey}`;
+        const prompt = `Warm, scenic Japanese travel editorial illustration of ${name} in ${region}, Japan. Sunny daylight, vibrant colors, welcoming family vacation atmosphere, clean composition, no text.`;
+        const payload = {
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
+        };
+
+        const resp = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!resp.ok) throw new Error('Image API unavailable');
+        const result = await resp.json();
+        const base64Data = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
+        if (!base64Data) throw new Error('No image data');
+
+        const dataUrl = `data:image/png;base64,${base64Data}`;
+        document.getElementById('prop-image').value = dataUrl;
+        updateFormMediaPreview();
+        showToast('🎨 AI 專屬封面插畫已產生並預覽！', 'success');
+      } catch (err) {
+        // Clean SVG travel postcard fallback so preview always succeeds even on static GitHub Pages
+        const cleanLabel = escapeHtml(name.slice(0, 14));
+        const regionLabel = escapeHtml(region);
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e2640"/><stop offset="100%" stop-color="#e65c3c"/></linearGradient></defs><rect width="800" height="360" fill="url(#g)"/><circle cx="660" cy="95" r="56" fill="#fbbf24" opacity="0.85"/><path d="M0 280 Q220 210 440 270 T800 250 L800 360 L0 360 Z" fill="#121728" opacity="0.65"/><text x="48" y="155" fill="#fde68a" font-family="sans-serif" font-size="24" font-weight="bold">🇯🇵 ${regionLabel}・KANSAI TRIP</text><text x="48" y="215" fill="#ffffff" font-family="sans-serif" font-size="40" font-weight="bold">${cleanLabel}</text></svg>`;
+        const svgUrl = `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+        document.getElementById('prop-image').value = svgUrl;
+        updateFormMediaPreview();
+        showToast('已產生專屬主題封面明信片並預覽！', 'info');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+        if (window.lucide) window.lucide.createIcons();
+      }
+    };
+
     window.selectActiveMember = function(memberId) {
       appState.currentMemberId = memberId;
       localStorage.setItem('kansai_spot_member', memberId);
@@ -2131,6 +2395,9 @@
     window.openProposalModal = function(defaultCategory = 'spot') {
       document.getElementById('proposal-form').reset();
       document.getElementById('edit-proposal-id').value = '';
+      document.getElementById('form-media-preview-box').classList.add('hidden');
+      document.getElementById('form-cover-preview-img').classList.add('hidden');
+      document.getElementById('form-map-preview-iframe').classList.add('hidden');
       document.getElementById('proposal-modal-title').innerHTML = `
         <span class="w-8 h-8 rounded-xl bg-vermilion-500 text-white flex items-center justify-center text-sm">+</span>
         <span>新增各別景點 / 飯店提案</span>
@@ -2171,6 +2438,8 @@
       document.getElementById('prop-pros').value = item.pros || '';
       document.getElementById('prop-cons').value = item.cons || '';
       document.getElementById('prop-image').value = item.imageUrl || '';
+      document.getElementById('form-map-preview-iframe').classList.add('hidden');
+      updateFormMediaPreview();
 
       if (cat === 'stay') {
         document.getElementById('stay-price-jpy').value = item.priceJpy || 0;
