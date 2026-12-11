@@ -63,184 +63,241 @@
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
   <!-- ================= HEADER / TOP WAR ROOM BAR ================= -->
-  <header class="bg-indigo-950 text-white shadow-lg border-b-4 border-vermilion-500 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 py-3 sm:py-4">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+  <header class="bg-indigo-950 text-white shadow-lg border-b-2 sm:border-b-4 border-vermilion-500 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 sm:py-3.5">
+      <!-- Top Row: Compact Brand + Primary Actions + Mobile Toolbox Toggle -->
+      <div class="flex items-center justify-between gap-2">
         <!-- Brand & Title -->
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-vermilion-500 flex items-center justify-center shadow-md shrink-0 font-black text-lg tracking-tighter">
-              選
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-xl bg-vermilion-500 flex items-center justify-center shadow-md shrink-0 font-black text-sm sm:text-lg tracking-tighter">
+            選
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <h1 class="text-sm sm:text-xl font-black tracking-wide text-washi-50 truncate">
+                <span class="sm:hidden">京阪神投票戰情室</span>
+                <span class="hidden sm:inline">京阪神景點與飯店｜單品投票戰情室</span>
+              </h1>
+              <span id="cloud-status-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40 shrink-0">
+                <span id="cloud-status-dot" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span id="cloud-status-text" class="max-w-[76px] sm:max-w-none truncate">連線中...</span>
+              </span>
             </div>
-            <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <h1 class="text-lg sm:text-xl font-black tracking-wide text-washi-50">
-                  京阪神景點與飯店｜單品投票戰情室
-                </h1>
-                <span id="cloud-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40">
-                  <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                  <span id="cloud-status-text">連線 Google 試算表中...</span>
-                </span>
-              </div>
-              <p class="text-xs text-slate-300 mt-0.5">獨立評估各別景點・美食・飯店・包棟民宿｜家人即時投票比較</p>
-            </div>
+            <p class="hidden sm:block text-xs text-slate-300 mt-0.5">獨立評估各別景點・美食・飯店・包棟民宿｜家人即時投票比較</p>
           </div>
         </div>
 
-        <!-- Controls: Room Sync, Cloud Settings, Batch Import, Add Proposal -->
-        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-          <!-- Room Selector / Invite -->
+        <!-- Mobile Quick Buttons (Compact) -->
+        <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+          <button onclick="openProposalModal()" class="px-2.5 py-1.5 rounded-xl bg-vermilion-500 hover:bg-vermilion-600 text-white text-xs font-black shadow transition flex items-center gap-1">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>新增</span>
+          </button>
+          <button onclick="toggleMobileToolsDrawer()" id="mobile-tools-btn" class="px-2.5 py-1.5 rounded-xl bg-indigo-850 hover:bg-slate-700 border border-slate-600 text-amber-300 text-xs font-bold transition flex items-center gap-1">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+            <span>工具箱</span>
+            <i data-lucide="chevron-down" id="mobile-tools-chevron" class="w-3 h-3 transition-transform"></i>
+          </button>
+        </div>
+
+        <!-- Desktop Controls: Always Visible on Large Screens -->
+        <div class="hidden lg:flex flex-wrap items-center gap-2">
           <div class="flex items-center bg-indigo-850 rounded-xl p-1 border border-slate-700/80">
-            <span class="text-xs text-slate-400 pl-2 pr-1 hidden sm:inline">房間代碼：</span>
-            <span id="current-room-display" class="font-mono text-xs sm:text-sm font-bold text-amber-300 px-1.5">KANSAI-SPOT-HOTEL</span>
+            <span class="text-xs text-slate-400 pl-2 pr-1">房間代碼：</span>
+            <span id="current-room-display" class="font-mono text-sm font-bold text-amber-300 px-1.5">KANSAI-SPOT-HOTEL</span>
             <button onclick="openRoomModal()" class="ml-1 px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold transition flex items-center gap-1" title="切換或建立新房間">
               <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
               <span>切換/建立</span>
             </button>
           </div>
 
-          <button onclick="copyShareLink()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <button onclick="copyShareLink()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold transition flex items-center gap-1.5">
             <i data-lucide="link" class="w-4 h-4 text-sky-400"></i>
             <span>複製邀請連結</span>
           </button>
 
-          <button onclick="openCloudSettingsModal()" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 border border-emerald-500/50 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow">
+          <button onclick="openCloudSettingsModal()" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 border border-emerald-500/50 text-white text-xs font-bold transition flex items-center gap-1.5 shadow">
             <i data-lucide="settings" class="w-4 h-4"></i>
             <span>雲端設定</span>
           </button>
 
-          <button onclick="openAdminModal()" id="admin-mode-btn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow">
+          <button onclick="openAdminModal()" id="admin-mode-btn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 text-xs font-bold transition flex items-center gap-1.5 shadow">
             <i data-lucide="shield" class="w-4 h-4"></i>
             <span id="admin-mode-btn-text">管理員鎖定</span>
           </button>
 
-          <button onclick="openBatchImportModal()" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow">
+          <button onclick="openBatchImportModal()" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow">
             <i data-lucide="list-plus" class="w-4 h-4"></i>
-            <span>批次匯入清單</span>
+            <span>批次匯入</span>
           </button>
 
-          <button onclick="openExportResultsModal()" class="px-3 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 border border-sky-500/50 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow">
+          <button onclick="openExportResultsModal()" class="px-3 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 border border-sky-500/50 text-white text-xs font-bold transition flex items-center gap-1.5 shadow">
             <i data-lucide="download" class="w-4 h-4"></i>
-            <span>匯出投票結果</span>
+            <span>匯出結果</span>
           </button>
 
-          <button onclick="openProposalModal()" class="px-4 py-2 rounded-xl bg-vermilion-500 hover:bg-vermilion-600 text-white text-xs sm:text-sm font-bold shadow-md transition flex items-center gap-1.5">
+          <button onclick="openProposalModal()" class="px-4 py-2 rounded-xl bg-vermilion-500 hover:bg-vermilion-600 text-white text-xs font-bold shadow-md transition flex items-center gap-1.5">
             <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>新增各別景點 / 飯店提案</span>
+            <span>新增提案</span>
           </button>
         </div>
       </div>
 
-      <!-- Member Identity Switcher & Exchange Rate Bar -->
-      <div class="mt-3 pt-2.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="text-slate-400 flex items-center gap-1">
+      <!-- Second Row: Single-Line Horizontal Scrollable Member Switcher (Super Compact on Mobile) -->
+      <div class="mt-2 pt-2 border-t border-slate-800/90 flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1.5 min-w-0 flex-1 overflow-x-auto no-scrollbar py-0.5">
+          <span class="text-slate-400 flex items-center gap-1 shrink-0 text-[11px] sm:text-xs">
             <i data-lucide="user-check" class="w-3.5 h-3.5 text-amber-400"></i>
-            目前操作者：
+            <span>操作者：</span>
           </span>
-          <div id="member-pills-container" class="flex items-center gap-1.5 flex-wrap"></div>
-          <button onclick="openMemberModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-semibold transition flex items-center gap-1">
+          <div id="member-pills-container" class="flex items-center gap-1.5 shrink-0"></div>
+          <button onclick="openMemberModal()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-semibold transition flex items-center gap-1 shrink-0 text-[11px]">
             <i data-lucide="user-plus" class="w-3 h-3"></i>
-            <span>管理/新增家人</span>
+            <span>+家人</span>
           </button>
         </div>
 
-        <div class="flex items-center gap-2 bg-indigo-850/90 px-3 py-1 rounded-lg border border-slate-700/70">
+        <!-- Desktop Exchange Rate -->
+        <div class="hidden lg:flex items-center gap-2 bg-indigo-850/90 px-3 py-1 rounded-lg border border-slate-700/70 shrink-0">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-emerald-400"></i>
           <span class="text-slate-300">匯率 1 JPY =</span>
           <input type="number" id="exchange-rate-input" step="0.001" value="0.22" onchange="updateCloudExchangeRate()" class="w-16 bg-slate-900 text-amber-300 font-mono font-bold px-1.5 py-0.5 rounded border border-slate-600 text-center focus:outline-none focus:border-amber-400" />
           <span class="text-slate-300">TWD</span>
         </div>
       </div>
+
+      <!-- Collapsible Mobile Toolbox Drawer (Hidden by default to maximize viewport) -->
+      <div id="mobile-header-drawer" class="hidden lg:hidden mt-2.5 pt-2.5 border-t border-slate-800 space-y-2.5 text-xs animate-pop">
+        <!-- Room & Exchange Rate Row -->
+        <div class="flex items-center justify-between gap-2 bg-indigo-850 p-2 rounded-xl border border-slate-700/80">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-slate-400 shrink-0">房間：</span>
+            <span id="mobile-room-display" class="font-mono font-bold text-amber-300 truncate">KANSAI-SPOT-HOTEL</span>
+          </div>
+          <button onclick="openRoomModal()" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold shrink-0 flex items-center gap-1">
+            <i data-lucide="key-round" class="w-3 h-3"></i>
+            <span>切換/建立</span>
+          </button>
+        </div>
+
+        <!-- 2-Column Action Grid -->
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="copyShareLink(); toggleMobileToolsDrawer(false);" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold flex items-center justify-center gap-1.5">
+            <i data-lucide="link" class="w-3.5 h-3.5 text-sky-400"></i>
+            <span>複製邀請連結</span>
+          </button>
+          <button onclick="openExportResultsModal(); toggleMobileToolsDrawer(false);" class="py-2 px-3 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-bold flex items-center justify-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>匯出投票結果</span>
+          </button>
+          <button onclick="openBatchImportModal(); toggleMobileToolsDrawer(false);" class="py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold flex items-center justify-center gap-1.5">
+            <i data-lucide="list-plus" class="w-3.5 h-3.5"></i>
+            <span>批次匯入清單</span>
+          </button>
+          <button onclick="openAdminModal(); toggleMobileToolsDrawer(false);" id="mobile-admin-mode-btn" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 font-bold flex items-center justify-center gap-1.5">
+            <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+            <span id="mobile-admin-mode-btn-text">管理員鎖定</span>
+          </button>
+          <button onclick="openCloudSettingsModal(); toggleMobileToolsDrawer(false);" class="py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold flex items-center justify-center gap-1.5">
+            <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+            <span>Google 雲端設定</span>
+          </button>
+          <div class="flex items-center justify-center gap-1.5 bg-indigo-850 px-2.5 py-1.5 rounded-xl border border-slate-700">
+            <span class="text-slate-300">1 JPY=</span>
+            <input type="number" id="mobile-exchange-rate-input" step="0.001" value="0.22" onchange="updateCloudExchangeRateFromMobile()" class="w-14 bg-slate-900 text-amber-300 font-mono font-bold px-1 py-0.5 rounded border border-slate-600 text-center" />
+            <span class="text-slate-300">TWD</span>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
   <!-- ================= MAIN CONTENT ================= -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6 pb-20 sm:pb-8 space-y-4 sm:space-y-6">
 
-    <!-- Top Summary KPIs (Enhanced Executive Dashboard) -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <!-- Top Summary KPIs (Compact 2x2 Grid on Mobile, 4-Col on Desktop) -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
       <!-- Card 1: Proposals & City Breakdown -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-washi-200 border-t-4 border-t-indigo-900 flex flex-col justify-between relative overflow-hidden">
+      <div class="bg-white rounded-2xl p-3 sm:p-4 shadow-sm border border-washi-200 border-t-4 border-t-indigo-900 flex flex-col justify-between relative overflow-hidden">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-black text-slate-600 tracking-wide">單品提案總規模</span>
-          <span class="p-2 rounded-xl bg-indigo-50 text-indigo-900"><i data-lucide="layers" class="w-4 h-4"></i></span>
+          <span class="text-[11px] sm:text-xs font-black text-slate-600 tracking-wide">單品提案總數</span>
+          <span class="hidden sm:inline-flex p-2 rounded-xl bg-indigo-50 text-indigo-900"><i data-lucide="layers" class="w-4 h-4"></i></span>
         </div>
-        <div class="mt-2 flex items-baseline justify-between">
-          <div class="flex items-baseline gap-1.5">
-            <span id="kpi-total-proposals" class="text-3xl font-black text-indigo-950">0</span>
-            <span class="text-xs font-bold text-slate-500">件獨立標的</span>
+        <div class="mt-1 sm:mt-2 flex items-baseline justify-between gap-1">
+          <div class="flex items-baseline gap-1">
+            <span id="kpi-total-proposals" class="text-2xl sm:text-3xl font-black text-indigo-950">0</span>
+            <span class="text-[11px] sm:text-xs font-bold text-slate-500">件</span>
           </div>
-          <span id="kpi-selected-summary" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">已定案 0</span>
+          <span id="kpi-selected-summary" class="text-[10px] sm:text-[11px] font-black px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">已定案 0</span>
         </div>
-        <div id="kpi-category-breakdown" class="mt-2.5 pt-2 border-t border-slate-100 text-[11px] text-slate-600 flex items-center justify-between gap-1.5">
-          <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-bold">🎡 景點 0</span>
-          <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-800 font-bold">🏨 住宿 0</span>
+        <div id="kpi-category-breakdown" class="mt-2 pt-1.5 border-t border-slate-100 text-[10px] sm:text-[11px] text-slate-600 flex flex-wrap items-center justify-between gap-1">
+          <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 font-bold">🎡 0</span>
+          <span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-800 font-bold">🏨 0</span>
         </div>
-        <div id="kpi-city-breakdown" class="mt-1.5 text-[11px] text-slate-500 flex items-center justify-between font-semibold">
+        <div id="kpi-city-breakdown" class="hidden sm:flex mt-1.5 text-[11px] text-slate-500 items-center justify-between font-semibold">
           <span>大阪 0・京都 0・神戶 0</span>
         </div>
       </div>
 
       <!-- Card 2: Voting Participation & Progress Bar -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-washi-200 border-t-4 border-t-rose-500 flex flex-col justify-between">
+      <div class="bg-white rounded-2xl p-3 sm:p-4 shadow-sm border border-washi-200 border-t-4 border-t-rose-500 flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-black text-slate-600 tracking-wide">家族投票參與熱度</span>
-          <span class="p-2 rounded-xl bg-rose-50 text-rose-600"><i data-lucide="heart-handshake" class="w-4 h-4"></i></span>
+          <span class="text-[11px] sm:text-xs font-black text-slate-600 tracking-wide">家族投票熱度</span>
+          <span class="hidden sm:inline-flex p-2 rounded-xl bg-rose-50 text-rose-600"><i data-lucide="heart-handshake" class="w-4 h-4"></i></span>
         </div>
-        <div class="mt-2 flex items-baseline justify-between">
-          <div class="flex items-baseline gap-1.5">
-            <span id="kpi-total-votes" class="text-3xl font-black text-rose-600">0</span>
-            <span class="text-xs font-bold text-slate-500">總表態人次</span>
+        <div class="mt-1 sm:mt-2 flex items-baseline justify-between gap-1">
+          <div class="flex items-baseline gap-1">
+            <span id="kpi-total-votes" class="text-2xl sm:text-3xl font-black text-rose-600">0</span>
+            <span class="text-[11px] sm:text-xs font-bold text-slate-500">人次</span>
           </div>
-          <span id="kpi-participation-rate" class="text-xs font-black px-2 py-0.5 rounded-full bg-rose-50 text-rose-700">0% 表態率</span>
+          <span id="kpi-participation-rate" class="text-[10px] sm:text-xs font-black px-1.5 sm:px-2 py-0.5 rounded-full bg-rose-50 text-rose-700">0%</span>
         </div>
-        <div class="mt-2.5 space-y-1.5">
-          <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+        <div class="mt-2 space-y-1">
+          <div class="w-full h-1.5 sm:h-2 rounded-full bg-slate-100 overflow-hidden">
             <div id="kpi-participation-bar" class="h-full rounded-full bg-gradient-to-r from-rose-500 to-amber-500 transition-all duration-500" style="width: 0%"></div>
           </div>
-          <div class="flex items-center justify-between text-[11px] text-slate-500 font-semibold">
-            <span id="kpi-members-count">共 4 位家族成員</span>
-            <span id="kpi-current-voter-label" class="text-indigo-900 font-bold">操作：爸爸</span>
+          <div class="flex items-center justify-between text-[10px] sm:text-[11px] text-slate-500 font-semibold">
+            <span id="kpi-members-count">共 4 人</span>
+            <span id="kpi-current-voter-label" class="text-indigo-900 font-bold truncate max-w-[70px] sm:max-w-none">操作：爸爸</span>
           </div>
         </div>
       </div>
 
       <!-- Card 3: Top Spot Champion -->
-      <div class="bg-gradient-to-br from-white to-amber-50/50 rounded-2xl p-4 shadow-sm border border-washi-200 border-t-4 border-t-amber-500 flex flex-col justify-between">
+      <div class="bg-gradient-to-br from-white to-amber-50/50 rounded-2xl p-3 sm:p-4 shadow-sm border border-washi-200 border-t-4 border-t-amber-500 flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-black text-amber-950 tracking-wide">🏆 人氣王景點單品</span>
-          <span class="p-2 rounded-xl bg-amber-100 text-amber-700"><i data-lucide="compass" class="w-4 h-4"></i></span>
+          <span class="text-[11px] sm:text-xs font-black text-amber-950 tracking-wide">🏆 人氣王景點</span>
+          <span class="hidden sm:inline-flex p-2 rounded-xl bg-amber-100 text-amber-700"><i data-lucide="compass" class="w-4 h-4"></i></span>
         </div>
-        <div class="mt-2">
+        <div class="mt-1 sm:mt-2">
           <div class="flex items-center justify-between gap-1">
-            <span id="kpi-top-spot-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">-</span>
-            <span id="kpi-top-spot-score" class="text-base font-black text-vermilion-600">0 分</span>
+            <span id="kpi-top-spot-badge" class="text-[10px] sm:text-[11px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 truncate">-</span>
+            <span id="kpi-top-spot-score" class="text-xs sm:text-base font-black text-vermilion-600 shrink-0">0 分</span>
           </div>
-          <p id="kpi-top-spot-name" class="text-sm font-black text-slate-900 truncate mt-1.5">尚無景點提案</p>
+          <p id="kpi-top-spot-name" class="text-xs sm:text-sm font-black text-slate-900 truncate mt-1">尚無景點提案</p>
         </div>
-        <div class="mt-2 pt-2 border-t border-amber-200/50 text-[11px] text-slate-600 flex items-center justify-between">
-          <span>單次人均估算</span>
-          <span id="kpi-top-spot-cost" class="font-black text-slate-800">-</span>
+        <div class="mt-1.5 pt-1.5 border-t border-amber-200/50 text-[10px] sm:text-[11px] text-slate-600 flex items-center justify-between gap-1">
+          <span class="hidden sm:inline">單次人均</span>
+          <span id="kpi-top-spot-cost" class="font-black text-slate-800 truncate">-</span>
         </div>
       </div>
 
       <!-- Card 4: Top Stay Champion -->
-      <div class="bg-gradient-to-br from-white to-emerald-50/50 rounded-2xl p-4 shadow-sm border border-washi-200 border-t-4 border-t-emerald-600 flex flex-col justify-between">
+      <div class="bg-gradient-to-br from-white to-emerald-50/50 rounded-2xl p-3 sm:p-4 shadow-sm border border-washi-200 border-t-4 border-t-emerald-600 flex flex-col justify-between">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-black text-emerald-950 tracking-wide">🏆 人氣王飯店 / 民宿</span>
-          <span class="p-2 rounded-xl bg-emerald-100 text-emerald-700"><i data-lucide="bed-double" class="w-4 h-4"></i></span>
+          <span class="text-[11px] sm:text-xs font-black text-emerald-950 tracking-wide">🏆 人氣王住宿</span>
+          <span class="hidden sm:inline-flex p-2 rounded-xl bg-emerald-100 text-emerald-700"><i data-lucide="bed-double" class="w-4 h-4"></i></span>
         </div>
-        <div class="mt-2">
+        <div class="mt-1 sm:mt-2">
           <div class="flex items-center justify-between gap-1">
-            <span id="kpi-top-stay-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">-</span>
-            <span id="kpi-top-stay-score" class="text-base font-black text-emerald-700">0 分</span>
+            <span id="kpi-top-stay-badge" class="text-[10px] sm:text-[11px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 truncate">-</span>
+            <span id="kpi-top-stay-score" class="text-xs sm:text-base font-black text-emerald-700 shrink-0">0 分</span>
           </div>
-          <p id="kpi-top-stay-name" class="text-sm font-black text-slate-900 truncate mt-1.5">尚無住宿提案</p>
+          <p id="kpi-top-stay-name" class="text-xs sm:text-sm font-black text-slate-900 truncate mt-1">尚無住宿提案</p>
         </div>
-        <div class="mt-2 pt-2 border-t border-emerald-200/50 text-[11px] text-slate-600 flex items-center justify-between">
-          <span>每晚人均估算</span>
-          <span id="kpi-top-stay-cost" class="font-black text-slate-800">-</span>
+        <div class="mt-1.5 pt-1.5 border-t border-emerald-200/50 text-[10px] sm:text-[11px] text-slate-600 flex items-center justify-between gap-1">
+          <span class="hidden sm:inline">每晚人均</span>
+          <span id="kpi-top-stay-cost" class="font-black text-slate-800 truncate">-</span>
         </div>
       </div>
     </section>
@@ -1472,7 +1529,24 @@
     };
 
     document.getElementById('current-room-display').textContent = appState.roomCode;
+    const mobileRoomEl = document.getElementById('mobile-room-display');
+    if (mobileRoomEl) mobileRoomEl.textContent = appState.roomCode;
     let pendingConfirmAction = null;
+
+    window.toggleMobileToolsDrawer = function(forceState) {
+      const drawer = document.getElementById('mobile-header-drawer');
+      const chevron = document.getElementById('mobile-tools-chevron');
+      if (!drawer) return;
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+      if (shouldOpen) {
+        drawer.classList.remove('hidden');
+        if (chevron) chevron.classList.add('rotate-180');
+      } else {
+        drawer.classList.add('hidden');
+        if (chevron) chevron.classList.remove('rotate-180');
+      }
+      if (window.lucide) window.lucide.createIcons();
+    };
 
     // --- Admin Permission Helpers ---
     function requireAdminPermission(actionLabel = '執行此管理操作') {
@@ -1485,16 +1559,29 @@
     function updateAdminUIState() {
       const btn = document.getElementById('admin-mode-btn');
       const btnText = document.getElementById('admin-mode-btn-text');
+      const mobileBtn = document.getElementById('mobile-admin-mode-btn');
+      const mobileBtnText = document.getElementById('mobile-admin-mode-btn-text');
       const analyticsBadge = document.getElementById('analytics-admin-badge');
       const rateInput = document.getElementById('exchange-rate-input');
+      const mobileRateInput = document.getElementById('mobile-exchange-rate-input');
 
       if (btn && btnText) {
         if (isAdminUnlocked) {
-          btn.className = 'px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 border border-amber-300 text-indigo-950 text-xs sm:text-sm font-black transition flex items-center gap-1.5 shadow';
+          btn.className = 'px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 border border-amber-300 text-indigo-950 text-xs font-black transition flex items-center gap-1.5 shadow';
           btnText.textContent = '管理員已解鎖';
         } else {
-          btn.className = 'px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow';
+          btn.className = 'px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 text-xs font-bold transition flex items-center gap-1.5 shadow';
           btnText.textContent = '管理員鎖定';
+        }
+      }
+
+      if (mobileBtn && mobileBtnText) {
+        if (isAdminUnlocked) {
+          mobileBtn.className = 'py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-indigo-950 font-black flex items-center justify-center gap-1.5';
+          mobileBtnText.textContent = '管理員已解鎖';
+        } else {
+          mobileBtn.className = 'py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 font-bold flex items-center justify-center gap-1.5';
+          mobileBtnText.textContent = '管理員鎖定';
         }
       }
 
@@ -1511,6 +1598,9 @@
       if (rateInput) {
         rateInput.disabled = !isAdminUnlocked;
         rateInput.title = isAdminUnlocked ? '可調整匯率' : '需先解鎖管理員權限才能修改匯率';
+      }
+      if (mobileRateInput) {
+        mobileRateInput.disabled = !isAdminUnlocked;
       }
     }
 
@@ -1891,6 +1981,8 @@
       document.getElementById('badge-count-spots').textContent = spotsCount;
       document.getElementById('badge-count-stays').textContent = staysCount;
       document.getElementById('exchange-rate-input').value = appState.exchangeRate;
+      const mobileRateInput = document.getElementById('mobile-exchange-rate-input');
+      if (mobileRateInput) mobileRateInput.value = appState.exchangeRate;
 
       if (appState.activeTab === 'analytics') {
         renderAnalyticsView();
@@ -2134,17 +2226,17 @@
             ` : ''}
 
             <!-- Collapsible Instant Google Map Embed -->
-            <div class="flex items-center justify-between bg-washi-50 px-3 py-1.5 rounded-xl border border-washi-200/80 text-xs">
-              <span class="text-slate-600 font-semibold flex items-center gap-1.5 truncate">
+            <div class="flex items-center justify-between gap-2 bg-washi-50 px-3 py-1.5 rounded-xl border border-washi-200/80 text-xs">
+              <div class="text-slate-600 font-semibold flex items-center gap-1.5 min-w-0 flex-1">
                 <i data-lucide="map" class="w-3.5 h-3.5 text-sky-600 shrink-0"></i>
-                <span>位置：${escapeHtml(item.region)}・${escapeHtml(item.name.replace(/^【推薦】/, ''))}</span>
-              </span>
+                <span class="truncate">${escapeHtml(item.region)}・${escapeHtml(item.name.replace(/^【推薦】/, ''))}</span>
+              </div>
               <div class="flex items-center gap-2 shrink-0">
                 <button type="button" onclick="toggleCardMap('${item.id}')" class="text-sky-700 hover:text-sky-900 font-bold underline underline-offset-2">
-                  展開即時地圖
+                  即時地圖
                 </button>
                 <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.region + ' ' + item.name.replace(/^【推薦】/, ''))}" target="_blank" rel="noopener" class="text-slate-500 hover:text-indigo-950 font-bold">
-                  開新視窗 ↗
+                  導航 ↗
                 </a>
               </div>
             </div>
@@ -2176,19 +2268,19 @@
                 <span>以 <strong class="text-indigo-950">${escapeHtml(getMemberById(appState.currentMemberId).name)}</strong> 的身分對此單品表態：</span>
               </div>
               <div class="grid grid-cols-4 gap-1.5">
-                <button onclick="castVote('${item.id}', 'super')" class="py-2 px-1 rounded-xl text-xs font-black transition flex flex-col items-center justify-center border ${myVote === 'super' ? 'bg-amber-400 text-indigo-950 border-amber-500 shadow-sm scale-[1.02]' : 'bg-washi-50 hover:bg-amber-50 text-slate-700 border-washi-200'}">
+                <button onclick="castVote('${item.id}', 'super')" class="min-h-[46px] py-2 px-1 rounded-xl text-xs font-black transition flex flex-col items-center justify-center border active:scale-95 ${myVote === 'super' ? 'bg-amber-400 text-indigo-950 border-amber-500 shadow-sm scale-[1.02]' : 'bg-washi-50 hover:bg-amber-50 text-slate-700 border-washi-200'}">
                   <span>🔥 超推</span>
                   <span class="text-[10px] opacity-80">+2分 (${counts.super})</span>
                 </button>
-                <button onclick="castVote('${item.id}', 'like')" class="py-2 px-1 rounded-xl text-xs font-black transition flex flex-col items-center justify-center border ${myVote === 'like' ? 'bg-rose-500 text-white border-rose-600 shadow-sm scale-[1.02]' : 'bg-washi-50 hover:bg-rose-50 text-slate-700 border-washi-200'}">
+                <button onclick="castVote('${item.id}', 'like')" class="min-h-[46px] py-2 px-1 rounded-xl text-xs font-black transition flex flex-col items-center justify-center border active:scale-95 ${myVote === 'like' ? 'bg-rose-500 text-white border-rose-600 shadow-sm scale-[1.02]' : 'bg-washi-50 hover:bg-rose-50 text-slate-700 border-washi-200'}">
                   <span>❤️ 喜歡</span>
                   <span class="text-[10px] opacity-80">+1分 (${counts.like})</span>
                 </button>
-                <button onclick="castVote('${item.id}', 'neutral')" class="py-2 px-1 rounded-xl text-xs font-black transition flex flex-col items-center justify-center border ${myVote === 'neutral' ? 'bg-slate-700 text-white border-slate-800 shadow-sm scale-[1.02]' : 'bg-washi-50 hover:bg-slate-100 text-slate-700 border-washi-200'}">
+                <button onclick="castVote('${item.id}', 'neutral')" class="min-h-[46px] py-2 px-1 rounded-xl text-xs font-black transition flex flex-col items-center justify-center border active:scale-95 ${myVote === 'neutral' ? 'bg-slate-700 text-white border-slate-800 shadow-sm scale-[1.02]' : 'bg-washi-50 hover:bg-slate-100 text-slate-700 border-washi-200'}">
                   <span>🤔 還好</span>
                   <span class="text-[10px] opacity-80">0分 (${counts.neutral})</span>
                 </button>
-                <button onclick="castVote('${item.id}', 'pass')" class="py-2 px-1 rounded-xl text-xs font-black transition flex flex-col items-center justify-center border ${myVote === 'pass' ? 'bg-slate-400 text-white border-slate-500 shadow-sm scale-[1.02]' : 'bg-washi-50 hover:bg-slate-100 text-slate-500 border-washi-200'}">
+                <button onclick="castVote('${item.id}', 'pass')" class="min-h-[46px] py-2 px-1 rounded-xl text-xs font-black transition flex flex-col items-center justify-center border active:scale-95 ${myVote === 'pass' ? 'bg-slate-400 text-white border-slate-500 shadow-sm scale-[1.02]' : 'bg-washi-50 hover:bg-slate-100 text-slate-500 border-washi-200'}">
                   <span>❌ Pass</span>
                   <span class="text-[10px] opacity-80">-1分 (${counts.pass})</span>
                 </button>
@@ -2564,6 +2656,8 @@
     window.updateCloudExchangeRate = async function() {
       if (!requireAdminPermission('修改日幣匯率')) {
         document.getElementById('exchange-rate-input').value = appState.exchangeRate;
+        const mEl = document.getElementById('mobile-exchange-rate-input');
+        if (mEl) mEl.value = appState.exchangeRate;
         return;
       }
       const val = parseFloat(document.getElementById('exchange-rate-input').value);
@@ -2573,6 +2667,13 @@
       if (cloudProvider === 'gas') {
         await pushFullStateToGas();
       }
+    };
+
+    window.updateCloudExchangeRateFromMobile = async function() {
+      const mEl = document.getElementById('mobile-exchange-rate-input');
+      if (!mEl) return;
+      document.getElementById('exchange-rate-input').value = mEl.value;
+      await window.updateCloudExchangeRate();
     };
 
     window.castVote = async function(proposalId, voteType) {
@@ -3038,6 +3139,8 @@
       appState.roomCode = newRoomCode;
       localStorage.setItem('kansai_spot_room', newRoomCode);
       document.getElementById('current-room-display').textContent = newRoomCode;
+      const mobileRoomEl = document.getElementById('mobile-room-display');
+      if (mobileRoomEl) mobileRoomEl.textContent = newRoomCode;
 
       if (cloudProvider === 'gas' && activeGasUrl) {
         await initGasSync(activeGasUrl);
